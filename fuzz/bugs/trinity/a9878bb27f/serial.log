@@ -1,0 +1,417 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[fbcon] 1280x800 Bgr, 4 B/pixel, stride 1280: 160x50 cells (font 8x16 x1)
+[mem] PML4[256] 0xffff800000000000 -> 0x1e2000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[257] 0xffff808000000000 -> 0x3e3000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[288] 0xffff900000000000 -> 0x7f7ff000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[320] 0xffffa00000000000 -> 0x7f4ec000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[384] 0xffffc00000000000 -> 0x7e93e000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[448] 0xffffe00000000000 -> 0x5e5000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[449] 0xffffe08000000000 -> 0x1de000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[511] 0xffffff8000000000 -> 0x102000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[fbcon] framebuffer 0x80000000 (+0x3e8000) remapped write-combining at 0xffffc00000001000
+[mtrr] enabled, default type WB, 2 variable range(s) in use
+[mtrr]   0x0080000000..0x0100000000 UC
+[mtrr]   0xc000000000..0xe000000000 UC
+[acpi] ACPI rev 2 oem BOCHS at 0x7f77e014, XSDT 0x7f77d0e8, tables: FACP APIC HPET MCFG WAET BGRT; MADT: 4 cpu, 1 ioapic, 5 iso, 1 nmi, lapic 0xfee00000; MCFG 0xe0000000 buses 0-255; HPET 0xfed00000; FADT rev 3 boot_arch 0x2 (8042 yes, VGA yes, CMOS yes), PM timer 0x608/24
+[timer] clock event: LAPIC one-shot
+[apic] LAPIC id 0 v0x14 at 0xfee00000, timer 62526 kHz (count 625274), I/O APIC id 0 GSIs 0-23
+[pci] ECAM at 0xe0000000, buses 0-255 (4 KiB config space)
+[ps2] controller and keyboard ok; keyboard IRQ 1 -> vector 0x30
+[ps2] mouse on the aux port (ImPS/2 wheel); IRQ 12 -> vector 0x31
+[serial] COM1 115200 baud, IRQ 4 -> vector 0x32, buffered
+[iommu] no IVRS table (no AMD IOMMU, or it is disabled in the firmware)
+[input] event0: AT Translated Set 2 keyboard
+[input] event1: ImPS/2 Generic Wheel Mouse
+[hw] skipped xhci: no USB 3 (xHCI) controller
+[ramdisk] none loaded
+[ahci] 8086:2922 AHCI 1.0, 6 ports (PI 0x3f), 32 slots, 64-bit true
+[ahci] MSI vector 51
+[block] ahci0p0: 25 MiB "QEMU HARDDISK"
+[block] ahci0p0-part1: 25 MiB gpt "boot" (EFI system)
+[block] ahci0p1: 1139 MiB "QEMU HARDDISK"
+[ahci] port 2: not an ATA disk (signature 0xeb140101)
+[ahci] controller 0 (8086:2922): 2 disk(s)
+[nvme] no NVMe controller
+[hw] skipped ata: no legacy IDE controller/disk at 0x1F0
+[net] lo up
+[net] eth0: e1000 52:54:00:12:34:56, INTx line 11
+[net] eth0 up
+[dhcp] offer 10.0.2.15 from 10.0.2.2
+[ipv6] 2: SLAAC address fec0::5054:ff:fe12:3456/64 from fe80::2
+[ipv6] 2: default router fe80::2
+[dhcp] bound 10.0.2.15/24 gateway 10.0.2.2 dns 10.0.2.3 lease 86400 s (server 10.0.2.2)
+[smp] cpu 1 up (APIC ID 1)
+[smp] cpu 2 up (APIC ID 2)
+[smp] cpu 3 up (APIC ID 3)
+[smp] 4 CPUs online (3 started, APIC IDs [0, 1, 2, 3])
+[serial] kernel up
+[proc] spawned pid 8 (/bin/bash)
+Welcome to rust-os! Programs live in /bin (try: ls /bin).
+The shell is GNU bash (BusyBox ash is /bin/sh). Python: python3. /disk: ext2 (see /proc/mounts).
+[proc] pid 9 exited, wstatus 0x0
+[proc] pid 10 exited, wstatus 0x0
+@@ seed 372960006
+[proc] pid 14 exited, wstatus 0x0
+[proc] pid 15 exited, wstatus 0x0
+[proc] pid 16 exited, wstatus 0x0
+[proc] pid 17 exited, wstatus 0x0
+[proc] pid 13 exited, wstatus 0x0
+@@ mem-before MemFree: 2025188 kB Cached: 1188 kB HeapTotal: 16384 kB HeapFree: 14403 kB 
+[proc] pid 18 exited, wstatus 0x0
+@@ trinity-start
+[main] Marking syscall reboot (64bit:169 32bit:88) as to be disabled.
+[main] Marking syscall kexec_load (64bit:246 32bit:283) as to be disabled.
+[main] Marking 64-bit syscall kexec_file_load (320) as to be disabled.
+[main] Marking syscall init_module (64bit:175 32bit:128) as to be disabled.
+[main] Marking syscall finit_module (64bit:313 32bit:350) as to be disabled.
+[main] Marking syscall delete_module (64bit:176 32bit:129) as to be disabled.
+[main] Marking syscall swapoff (64bit:168 32bit:115) as to be disabled.
+[main] Marking syscall swapon (64bit:167 32bit:87) as to be disabled.
+[main] Marking syscall umount (64bit:166 32bit:52) as to be disabled.
+[main] Marking 32-bit syscall oldumount (22) as to be disabled.
+[main] Marking syscall pivot_root (64bit:155 32bit:217) as to be disabled.
+[main] Marking syscall chroot (64bit:161 32bit:61) as to be disabled.
+[main] Marking syscall fchroot (64bit:472 32bit:472) as to be disabled.
+[load-bases] trinity: 0x0
+Trinity 2026.05  Dave Jones <davej@codemonkey.org.uk>
+[main] build_hash=25841125eb56
+[main] picker_mode=bandit-ucb1 slot partition: alt_op=2 explorer=0 bandit=2 (of 4)
+[main] rlimit: MEMLOCK=unlimited
+[main] rlimit: NOFILE=1024
+[main] rlimit: NPROC=160
+[main] rlimit: AS=8589934592
+image-segments: only 1 writable PT_LOAD segment registered (expected >=2: main exe data + libc data); trinity's static state may not be protected from fuzzed mmap/munmap/mprotect
+[main] Using user passed random seed: 372960006.
+[main] type-graph: allocated 2048 publish slots, 4096 edge slots (213056 B)
+[main] struct catalog: registered sched_attr (10 fields, 56 bytes)
+[main] struct catalog: registered clone_args (11 fields, 88 bytes)
+[main] struct catalog: registered rlimit (2 fields, 16 bytes)
+[main] struct catalog: registered epoll_event (1 fields, 12 bytes)
+[main] struct catalog: registered perf_event_attr (30 fields, 176 bytes)
+[main] struct catalog: registered bpf_attr (0 fields, 152 bytes)
+[main] struct catalog: registered mount_attr (4 fields, 32 bytes)
+[main] struct catalog: registered utimbuf (2 fields, 16 bytes)
+[main] struct catalog: registered flock (5 fields, 32 bytes)
+[main] struct catalog: registered timeval (2 fields, 16 bytes)
+[main] struct catalog: registered f_owner_ex (2 fields, 8 bytes)
+[main] struct catalog: registered linger (2 fields, 8 bytes)
+[main] struct catalog: registered ip_mreqn (3 fields, 12 bytes)
+[main] struct catalog: registered ipv6_mreq (2 fields, 20 bytes)
+[main] struct catalog: registered packet_mreq (4 fields, 16 bytes)
+[main] struct catalog: registered group_req_ip (2 fields, 136 bytes)
+[main] struct catalog: registered group_req_ipv6 (2 fields, 136 bytes)
+[main] struct catalog: registered sctp_initmsg (4 fields, 8 bytes)
+[main] struct catalog: registered sctp_rtoinfo (4 fields, 16 bytes)
+[main] struct catalog: registered sctp_assocparams (6 fields, 20 bytes)
+[main] struct catalog: registered sctp_setadaptation (1 fields, 4 bytes)
+[main] struct catalog: registered sctp_assoc_value (2 fields, 8 bytes)
+[main] struct catalog: registered sctp_sndinfo (5 fields, 16 bytes)
+[main] struct catalog: registered sctp_sndrcvinfo (9 fields, 32 bytes)
+[main] struct catalog: registered sctp_event_subscribe (14 fields, 14 bytes)
+[main] struct catalog: registered sctp_authchunk (1 fields, 1 bytes)
+[main] struct catalog: registered sctp_sack_info (3 fields, 12 bytes)
+[main] struct catalog: registered sctp_authkeyid (2 fields, 8 bytes)
+[main] struct catalog: registered sctp_default_prinfo (3 fields, 12 bytes)
+[main] struct catalog: registered sctp_add_streams (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_stream_value (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_event (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_paddrthlds (4 fields, 144 bytes)
+[main] struct catalog: registered sctp_paddrthlds_v2 (5 fields, 144 bytes)
+[main] struct catalog: registered sctp_udpencaps (3 fields, 144 bytes)
+[main] struct catalog: registered sctp_paddrparams (9 fields, 156 bytes)
+[main] struct catalog: registered sctp_probeinterval (3 fields, 144 bytes)
+[main] struct catalog: registered sctp_prim (2 fields, 132 bytes)
+[main] struct catalog: registered file_handle (2 fields, 8 bytes)
+[main] struct catalog: registered group_source_req_ip (3 fields, 264 bytes)
+[main] struct catalog: registered group_source_req_ipv6 (3 fields, 264 bytes)
+[main] struct catalog: registered ip_mreq_source (3 fields, 12 bytes)
+[main] struct catalog: registered sockaddr_in_mcast (2 fields, 16 bytes)
+[main] struct catalog: registered sockaddr_in6_mcast (2 fields, 28 bytes)
+[main] KCOV: blob-corpus allocated (256 KB, 64 slots, 4096 B/slot)
+[main] mainpid=19
+[main] seed=0x163aeb06
+Marking all syscalls as enabled.
+[main] Disabling syscalls marked as disabled by command line options
+[main] Marked 64-bit syscall pivot_root (155) as deactivated.
+[main] Marked 64-bit syscall chroot (161) as deactivated.
+[main] Marked 64-bit syscall umount (166) as deactivated.
+[main] Marked 64-bit syscall swapon (167) as deactivated.
+[main] Marked 64-bit syscall swapoff (168) as deactivated.
+[main] Marked 64-bit syscall reboot (169) as deactivated.
+[main] Marked 64-bit syscall init_module (175) as deactivated.
+[main] Marked 64-bit syscall delete_module (176) as deactivated.
+[main] Marked 64-bit syscall kexec_load (246) as deactivated.
+[main] Marked 64-bit syscall finit_module (313) as deactivated.
+[main] Marked 64-bit syscall kexec_file_load (320) as deactivated.
+[main] Marked 64-bit syscall fchroot (472) as deactivated.
+[main] Marked 32-bit syscall oldumount (22) as deactivated.
+[main] Marked 32-bit syscall umount (52) as deactivated.
+[main] Marked 32-bit syscall chroot (61) as deactivated.
+[main] Marked 32-bit syscall swapon (87) as deactivated.
+[main] Marked 32-bit syscall reboot (88) as deactivated.
+[main] Marked 32-bit syscall swapoff (115) as deactivated.
+[main] Marked 32-bit syscall init_module (128) as deactivated.
+[main] Marked 32-bit syscall delete_module (129) as deactivated.
+[main] Marked 32-bit syscall pivot_root (217) as deactivated.
+[main] Marked 32-bit syscall kexec_load (283) as deactivated.
+[main] Marked 32-bit syscall finit_module (350) as deactivated.
+[main] Marked 32-bit syscall fchroot (472) as deactivated.
+[main] 32-bit syscalls: 395 enabled, 78 disabled.  64-bit syscalls: 331 enabled, 142 disabled.
+DANGER: RUNNING AS ROOT.
+Unless you are running in a virtual machine, this could cause serious problems such as overwriting CMOS
+or similar which could potentially make this machine unbootable without a firmware reset.
+[main] THIS CLOWN GOES TO 11.
+[main] Using pid_max = 4194304
+[main] Created 2MB MAP_HUGETLB shared mapping
+[main] Created 2MB MAP_HUGETLB private mapping
+[main] Created 2MB MAP_HUGETLB read-only mapping
+[main] Warning: failed to fully parse /proc/misc
+[main] Reserved 32 shared futex words.
+[main] Reserved/initialized 20 futexes.
+[syscall] unimplemented syscall 29 (pid 19)
+[syscall] unimplemented syscall 321 (pid 19)
+Error during initialization of bpf-prog
+Error during initialization of cgroup
+[main] Added 9 filenames from /dev
+[main] Added 51 filenames from /proc
+[main] Something went wrong during nftw(/sys). (-1:No such file or directory)
+Error during initialization of dmabuf: reason=config-absent errno=2 (No such file or directory) detail=/dev/dma_heap/system
+Error during initialization of drm: reason=config-absent errno=0 (-) detail=no /dev/dri node opened
+init_iommufd_fds: open(/dev/iommu) failed: No such file or directory
+Error during initialization of iommufd: reason=config-absent errno=2 (No such file or directory) detail=open(/dev/iommu)
+[syscall] unimplemented syscall 447 (pid 19)
+init_memfd_secret_fds: memfd_secret() failed: Function not implemented -- latching unsupported_memfd_secret
+Error during initialization of memfd_secret
+[syscall] unimplemented syscall 317 (pid 19)
+open_seccomp_notif: seccomp(SET_MODE_FILTER, NEW_LISTENER) failed: Function not implemented
+open_seccomp_notif: seccomp(SET_MODE_FILTER, NEW_LISTENER) failed: Function not implemented
+Error during initialization of seccomp-notif: reason=config-absent errno=38 (Function not implemented) detail=seccomp(SET_MODE_FILTER, NEW_LISTENER)
+[syscall] unimplemented syscall 323 (pid 19)
+Error during initialization of userfaultfd: reason=config-absent errno=2 (No such file or directory) detail=userfaultfd_create
+[syscall] unimplemented syscall 300 (pid 19)
+Error during initialization of fanotify
+[syscall] unimplemented syscall 430 (pid 19)
+[syscall] unimplemented syscall 425 (pid 19)
+Error during initialization of io_uring
+[syscall] unimplemented syscall 428 (pid 19)
+[syscall] unimplemented syscall 298 (pid 19)
+init_perf_fds: perf_event_open returned ENOSYS (kernel lacks CONFIG_PERF_EVENTS)
+Error during initialization of perf: reason=config-absent errno=38 (Function not implemented) detail=perf_event_open
+Error during initialization of scratch_block: reason=config-absent errno=0 (-) detail=mnt_ready=0
+Error during initialization of sys
+[main] dev_template: opened 4/13 entries
+[syscall] unimplemented syscall 444 (pid 19)
+open_landlock_fd: landlock_create_ruleset(abi=1) failed: Function not implemented -- latching unsupported_landlock
+Error during initialization of landlock: reason=config-absent errno=38 (Function not implemented) detail=landlock_create_ruleset
+[syscall] unimplemented syscall 240 (pid 19)
+init_mq_fds: all 5 mq_open attempts failed: Function not implemented -- latching unsupported_mq
+Error during initialization of mq
+[syscall] unimplemented syscall 434 (pid 19)
+Error during initialization of pidfd
+[main] Enabled 23/39 fd providers. initialized:23.
+[main] fd_provider init pool size: bpf-map = 0
+[main] fd_provider init pool size: bpf-link = 0
+[main] fd_provider init pool size: bpf-btf = 0
+[main] fd_provider init pool size: bpf-token = 0
+[main] fd_provider init pool size: canary = 8
+[main] fd_provider init pool size: dev_template = 4
+[main] fd_provider init pool size: dev = 9
+[main] fd_provider init pool size: epoll = 10
+[main] fd_provider init pool size: eventfd = 8
+[main] fd_provider init pool size: fs_ctx = 0
+[main] fd_provider init pool size: inotify = 5
+[main] fd_provider init pool size: memfd = 0
+[main] fd_provider init pool size: mount = 0
+[main] fd_provider init pool size: pagecache = 4
+[main] fd_provider init pool size: pipes = 32
+[main] fd_provider init pool size: proc = 51
+[main] fd_provider init pool size: signalfd = 4
+[main] fd_provider init pool size: sockets = 85
+[main] fd_provider init pool size: sparse-file = 8
+[main] fd_provider init pool size: testfile = 20
+[main] fd_provider init pool size: timerfd = 20
+[main] fd_provider init pool size: watch_queue = 0
+[main] fd_provider init pool size: writeable-pagecache = 8
+[main] canary queue: enabled, slots=2, window=10000 iters, priority_ops=6, dormant_eligible=6, config_blocked=0
+[main] canary: epoll_volatility entering window 1/10000 iters (canary iteration #1)
+[syscall] unimplemented syscall 272 (pid 23)
+[syscall] unimplemented syscall 328 (pid 23)
+[syscall] unimplemented syscall 466 (pid 25)
+[syscall] unimplemented syscall 159 (pid 25)
+[syscall] unimplemented syscall 239 (pid 25)
+[proc] pid 25: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 25 exited, wstatus 0xb
+[syscall] unimplemented syscall 212 (pid 26)
+[syscall] unimplemented syscall 449 (pid 26)
+[syscall] unimplemented syscall 164 (pid 26)
+[syscall] unimplemented syscall 461 (pid 26)
+[syscall] unimplemented syscall 445 (pid 26)
+[syscall] unimplemented syscall 227 (pid 27)
+[syscall] unimplemented syscall 442 (pid 27)
+[syscall] unimplemented syscall 65 (pid 27)
+[syscall] unimplemented syscall 431 (pid 27)
+[syscall] unimplemented syscall 171 (pid 27)
+[syscall] unimplemented syscall 454 (pid 27)
+[syscall] unimplemented syscall 432 (pid 27)
+[syscall] unimplemented syscall 329 (pid 27)
+[syscall] unimplemented syscall 222 (pid 27)
+[syscall] unimplemented syscall 224 (pid 27)
+[syscall] unimplemented syscall 446 (pid 27)
+[syscall] unimplemented syscall 206 (pid 27)
+[syscall] unimplemented syscall 436 (pid 27)
+[syscall] unimplemented syscall 66 (pid 27)
+[syscall] unimplemented syscall 170 (pid 27)
+[syscall] unimplemented syscall 139 (pid 27)
+[syscall] unimplemented syscall 468 (pid 27)
+[syscall] unimplemented syscall 279 (pid 27)
+[proc] pid 27: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 27 exited, wstatus 0xb
+[syscall] unimplemented syscall 136 (pid 28)
+[proc] pid 28: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 28 exited, wstatus 0xb
+[syscall] unimplemented syscall 460 (pid 29)
+[proc] pid 29: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 29 exited, wstatus 0xb
+[syscall] unimplemented syscall 275 (pid 30)
+[proc] pid 30: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 30 exited, wstatus 0xb
+[proc] pid 31: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 31 exited, wstatus 0xb
+[syscall] unimplemented syscall 312 (pid 26)
+[syscall] unimplemented syscall 427 (pid 26)
+[syscall] unimplemented syscall 308 (pid 26)
+[syscall] unimplemented syscall 223 (pid 26)
+[proc] pid 26: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 26 exited, wstatus 0xb
+[syscall] unimplemented syscall 226 (pid 33)
+[syscall] unimplemented syscall 216 (pid 33)
+[proc] pid 33: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 33 exited, wstatus 0xb
+[syscall] unimplemented syscall 68 (pid 34)
+[syscall] unimplemented syscall 304 (pid 34)
+[syscall] unimplemented syscall 242 (pid 34)
+[syscall] unimplemented syscall 30 (pid 34)
+[syscall] unimplemented syscall 67 (pid 34)
+[syscall] unimplemented syscall 437 (pid 32)
+[proc] pid 34: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 34 exited, wstatus 0xb
+[syscall] unimplemented syscall 179 (pid 35)
+[syscall] unimplemented syscall 458 (pid 35)
+[syscall] unimplemented syscall 453 (pid 35)
+[syscall] unimplemented syscall 238 (pid 35)
+[syscall] unimplemented syscall 452 (pid 35)
+[syscall] unimplemented syscall 278 (pid 35)
+[syscall] unimplemented syscall 450 (pid 35)
+[syscall] unimplemented syscall 31 (pid 35)
+[syscall] unimplemented syscall 433 (pid 35)
+[syscall] unimplemented syscall 154 (pid 35)
+[syscall] unimplemented syscall 311 (pid 35)
+[syscall] unimplemented syscall 469 (pid 35)
+[syscall] unimplemented syscall 70 (pid 35)
+[syscall] unimplemented syscall 210 (pid 35)
+[syscall] unimplemented syscall 326 (pid 35)
+[syscall] unimplemented syscall 465 (pid 35)
+[syscall] unimplemented syscall 134 (pid 35)
+[syscall] unimplemented syscall 209 (pid 35)
+[syscall] unimplemented syscall 331 (pid 35)
+[syscall] unimplemented syscall 241 (pid 35)
+[syscall] unimplemented syscall 305 (pid 32)
+[syscall] unimplemented syscall 467 (pid 32)
+[syscall] unimplemented syscall 250 (pid 32)
+[proc] pid 36 exited, wstatus 0x0
+[syscall] unimplemented syscall 438 (pid 35)
+[syscall] unimplemented syscall 443 (pid 32)
+[syscall] unimplemented syscall 459 (pid 32)
+[syscall] unimplemented syscall 451 (pid 35)
+[syscall] unimplemented syscall 249 (pid 32)
+[syscall] unimplemented syscall 237 (pid 35)
+[syscall] unimplemented syscall 301 (pid 32)
+[syscall] unimplemented syscall 148 (pid 32)
+[syscall] unimplemented syscall 64 (pid 35)
+[syscall] unimplemented syscall 429 (pid 32)
+[syscall] unimplemented syscall 163 (pid 35)
+[syscall] unimplemented syscall 248 (pid 32)
+[syscall] unimplemented syscall 315 (pid 32)
+[syscall] unimplemented syscall 440 (pid 35)
+[syscall] unimplemented syscall 464 (pid 35)
+[syscall] unimplemented syscall 310 (pid 35)
+[syscall] unimplemented syscall 208 (pid 35)
+[syscall] unimplemented syscall 448 (pid 35)
+[syscall] unimplemented syscall 336 (pid 35)
+[syscall] unimplemented syscall 225 (pid 35)
+[syscall] unimplemented syscall 327 (pid 35)
+[syscall] unimplemented syscall 256 (pid 35)
+[syscall] unimplemented syscall 330 (pid 35)
+[syscall] unimplemented syscall 462 (pid 35)
+[syscall] unimplemented syscall 303 (pid 32)
+[syscall] unimplemented syscall 455 (pid 32)
+[syscall] unimplemented syscall 245 (pid 32)
+[syscall] unimplemented syscall 244 (pid 32)
+[syscall] unimplemented syscall 333 (pid 32)
+[syscall] unimplemented syscall 172 (pid 32)
+[syscall] unimplemented syscall 220 (pid 35)
+[syscall] unimplemented syscall 128 (pid 32)
+[syscall] unimplemented syscall 276 (pid 32)
+[syscall] unimplemented syscall 463 (pid 32)
+[syscall] unimplemented syscall 470 (pid 32)
+[syscall] unimplemented syscall 456 (pid 32)
+[syscall] unimplemented syscall 243 (pid 32)
+[syscall] unimplemented syscall 69 (pid 32)
+[syscall] unimplemented syscall 71 (pid 35)
+[syscall] unimplemented syscall 277 (pid 35)
+[syscall] unimplemented syscall 207 (pid 35)
+[syscall] unimplemented syscall 471 (pid 35)
+[proc] pid 37 exited, wstatus 0x0
+[proc] pid 38 exited, wstatus 0x0
+[proc] pid 12 exited, wstatus 0x0
+[proc] pid 39 exited, wstatus 0x0
+[proc] pid 41 exited, wstatus 0x0
+[proc] pid 42 exited, wstatus 0x0
+[proc] pid 40 exited, wstatus 0x0
+@@ hb 11.90 procs 20
+[proc] pid 44 exited, wstatus 0x0
+[syscall] unimplemented syscall 424 (pid 35)
+[proc] pid 45 exited, wstatus 0x0
+[syscall] unimplemented syscall 457 (pid 35)
+[proc] pid 46 exited, wstatus 0x0
+[proc] pid 47 exited, wstatus 0x0
+[syscall] unimplemented syscall 314 (pid 35)
+[proc] pid 48 exited, wstatus 0x0
+[syscall] unimplemented syscall 426 (pid 32)
+[splash] nothing took the screen in 20 s: showing the console
+[proc] pid 43 exited, wstatus 0x0
+[proc] pid 49 exited, wstatus 0x0
+[proc] pid 51 exited, wstatus 0x0
+[proc] pid 52 exited, wstatus 0x0
+[proc] pid 50 exited, wstatus 0x0
+@@ hb 21.95 procs 20
+[proc] pid 54 exited, wstatus 0x0
+[proc] pid 53 exited, wstatus 0x0
+[proc] pid 55 exited, wstatus 0x0
+[proc] pid 57 exited, wstatus 0x0
+[proc] pid 58 exited, wstatus 0x0
+[proc] pid 56 exited, wstatus 0x0
+@@ hb 32.00 procs 19
+[proc] pid 60 exited, wstatus 0x0
+[proc] pid 61 exited, wstatus 0x0
+[proc] pid 62 exited, wstatus 0x0
+[proc] pid 63 exited, wstatus 0x0
+[proc] pid 64 exited, wstatus 0x0
+[proc] pid 65 exited, wstatus 0x0
+KERNEL PANIC: panicked at src/net/syscalls.rs:287:28:
+attempt to add with overflow
+[bt] 0xffffffff804540db
+[bt] 0xffffffff8066d2cb
+[bt] 0xffffffff8066d795
+[bt] 0xffffffff8064f062
+[bt] 0xffffffff805d2b85
+[bt] 0xffffffff8050d607
+[bt] 0xffffffff8046394d
+[bt] 0xffffffff80561d23
+[bt] 0xffffffff80509fef
+[bt] 0xffffffff80571b3f
+[bt] 0xffffffff80571b3f
+[bt] 0xffffffff80571b3f
+[bt] 0xffffffff80571b3f
+[bt] 0xffffffff80571b3f

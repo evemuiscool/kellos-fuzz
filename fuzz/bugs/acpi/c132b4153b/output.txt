@@ -1,0 +1,87 @@
+INFO: Running with entropic power schedule (0xFF, 100).
+INFO: Seed: 3167342699
+INFO: Loaded 1 modules   (2660 inline 8-bit counters): 2660 [0x55916a159f90, 0x55916a15a9f4), 
+INFO: Loaded 1 PC tables (2660 PCs): 2660 [0x55916a15a9f8,0x55916a165038), 
+/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi: Running 1 inputs 1 time(s) each.
+Running: /home/joel/rust-os-fuzz/fuzz/artifacts/acpi/crash-87af94de644c9145dd724341dc2dad14a33183c9
+
+thread '<unnamed>' (1852657) panicked at /home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/build/rust-os-fuzz/a0a82e5b21b05e23/out/k/acpi.rs:125:60:
+range end index 40 out of range for slice of length 36
+stack backtrace:
+   0: __rustc::rust_begin_unwind
+             at /rustc/0d885462f476c44cfe99dc52f7f32d10210c6d97/library/std/src/panicking.rs:686:5
+   1: core::panicking::panic_fmt
+             at /rustc/0d885462f476c44cfe99dc52f7f32d10210c6d97/library/core/src/panicking.rs:80:14
+   2: core::slice::index::slice_index_fail
+             at /rustc/0d885462f476c44cfe99dc52f7f32d10210c6d97/library/core/src/panic.rs:152:9
+   3: index<u8>
+             at /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:413:13
+   4: index<u8, core::ops::range::Range<usize>>
+             at /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/slice/index.rs:19:15
+   5: u32_at
+             at ./target/x86_64-unknown-linux-gnu/release/build/rust-os-fuzz/a0a82e5b21b05e23/out/k/acpi.rs:125:60
+   6: parse_madt
+             at ./target/x86_64-unknown-linux-gnu/release/build/rust-os-fuzz/a0a82e5b21b05e23/out/k/acpi.rs:172:39
+   7: madt
+             at ./target/x86_64-unknown-linux-gnu/release/build/rust-os-fuzz/a0a82e5b21b05e23/out/k/acpi.rs:325:44
+   8: __libfuzzer_sys_run
+             at ./fuzz_targets/acpi.rs:43:28
+   9: rust_fuzzer_test_input
+             at /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/src/lib.rs:363:60
+  10: {closure#0}
+             at /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/src/lib.rs:62:9
+  11: do_call<libfuzzer_sys::test_input_wrap::{closure_env#0}, i32>
+             at /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:583:43
+  12: __rust_try
+  13: catch_unwind<i32, libfuzzer_sys::test_input_wrap::{closure_env#0}>
+             at /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panicking.rs:551:19
+  14: catch_unwind<libfuzzer_sys::test_input_wrap::{closure_env#0}, i32>
+             at /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std/src/panic.rs:359:14
+  15: test_input_wrap
+             at /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/src/lib.rs:60:22
+  16: _ZN6fuzzer6Fuzzer15ExecuteCallbackEPKhm
+             at /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerLoop.cpp:619:15
+  17: _ZN6fuzzer10RunOneTestEPNS_6FuzzerEPKcm
+             at /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerDriver.cpp:335:21
+  18: _ZN6fuzzer12FuzzerDriverEPiPPPcPFiPKhmE
+             at /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerDriver.cpp:871:19
+  19: main
+             at /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/libfuzzer-sys-0.4.13/libfuzzer/FuzzerMain.cpp:20:30
+  20: <unknown>
+  21: __libc_start_main
+  22: _start
+note: Some details are omitted, run with `RUST_BACKTRACE=full` for a verbose backtrace.
+==1852657== ERROR: libFuzzer: deadly signal
+    #0 0x559169f9a631  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x13a631) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #1 0x55916a06bd6a  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x20bd6a) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #2 0x55916a0e3361  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x283361) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #3 0x7f3dc815bd6f  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x3fd6f) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #4 0x7f3dc81b051b  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x9451b) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #5 0x7f3dc815bc41  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x3fc41) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #6 0x7f3dc81444ab  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x284ab) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #7 0x55916a129889  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x2c9889) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #8 0x55916a128509  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x2c8509) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #9 0x559169fdd5f4  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x17d5f4) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #10 0x55916a128791  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x2c8791) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #11 0x55916a116cb1  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x2b6cb1) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #12 0x55916a10fcd8  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x2afcd8) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #13 0x55916a11739c  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x2b739c) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #14 0x55916a13bc4b  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x2dbc4b) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #15 0x55916a13c5a7  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x2dc5a7) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #16 0x559169fcb06b  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x16b06b) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #17 0x559169fd20d4  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x1720d4) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #18 0x559169fdc348  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x17c348) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #19 0x559169fdd184  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x17d184) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #20 0x559169fddf68  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x17df68) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #21 0x559169fdc87d  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x17c87d) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #22 0x55916a0e4223  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x284223) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #23 0x559169fec43f  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x18c43f) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #24 0x55916a012cd7  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x1b2cd7) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #25 0x559169fddffd  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x17dffd) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+    #26 0x7f3dc8145ca7  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29ca7) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #27 0x7f3dc8145d64  (/usr/lib/x86_64-linux-gnu/libc.so.6+0x29d64) (BuildId: e907bd205d03af51e2d0b55c81ba97353bd2e3f5)
+    #28 0x559169efb720  (/home/joel/rust-os-fuzz/fuzz/target/x86_64-unknown-linux-gnu/release/acpi+0x9b720) (BuildId: 34b0a312fe00ca6ab870e4007f39187c99bb3ac2)
+
+NOTE: libFuzzer has rudimentary signal handlers.
+      Combine libFuzzer with AddressSanitizer or similar for better crash reports.
+SUMMARY: libFuzzer: deadly signal

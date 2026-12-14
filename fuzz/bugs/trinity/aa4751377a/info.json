@@ -1,0 +1,13 @@
+{
+ "id": "aa4751377a",
+ "target": "trinity",
+ "kind": "panic",
+ "location": "src/syscall.rs:1168",
+ "message": "attempt to add with overflow",
+ "status": "FIXED",
+ "first_seen": "2026-12-13 18:47:22",
+ "last_seen": "2026-12-13 19:31:10",
+ "hits": 6,
+ "minimized": true,
+ "checked": "2026-12-13 19:58:37"
+}

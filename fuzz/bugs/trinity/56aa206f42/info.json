@@ -1,0 +1,13 @@
+{
+ "id": "56aa206f42",
+ "target": "trinity",
+ "kind": "hang",
+ "location": "rust_os::process::idle_loop",
+ "message": "run did not finish (last: @@ hb 493.75 procs 14)",
+ "status": "FIXED",
+ "first_seen": "2026-12-13 19:13:55",
+ "last_seen": "2026-12-13 19:13:55",
+ "hits": 1,
+ "minimized": false,
+ "checked": "2026-12-13 20:35:00"
+}

@@ -1,0 +1,13 @@
+{
+ "id": "b44f5b819e",
+ "target": "trinity",
+ "kind": "hang",
+ "location": "rust_os::mm::syscalls::sys_mlockall",
+ "message": "OOM livelock: 4 children mlockall > RAM, every CPU in ensure_free/scan_lru over unevictable (mlocked) LRU pages; no OOM killer. Needs an unevictable list + OOM kill",
+ "status": "open",
+ "first_seen": "2026-12-13 17:20:39",
+ "last_seen": "2026-12-13 17:25:38",
+ "hits": 2,
+ "minimized": false,
+ "checked": "2026-12-13 20:35:00"
+}

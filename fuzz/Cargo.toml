@@ -1,0 +1,80 @@
+[package]
+name = "rust-os-fuzz"
+version = "0.1.0"
+edition = "2021"
+publish = false
+build = "build.rs"
+
+[package.metadata]
+cargo-fuzz = true
+
+[dependencies]
+libfuzzer-sys = { version = "0.4", features = ["arbitrary-derive"] }
+spin = "0.9"
+x86_64 = "0.15"
+
+[workspace]
+members = ["."]
+
+[[bin]]
+name = "elf"
+path = "fuzz_targets/elf.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "net_stack"
+path = "fuzz_targets/net_stack.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "tcp_tcb"
+path = "fuzz_targets/tcp_tcb.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "dhcp"
+path = "fuzz_targets/dhcp.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ext4_extents"
+path = "fuzz_targets/ext4_extents.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "jbd2"
+path = "fuzz_targets/jbd2.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "ext4_inline"
+path = "fuzz_targets/ext4_inline.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "acpi"
+path = "fuzz_targets/acpi.rs"
+test = false
+doc = false
+bench = false
+
+[[bin]]
+name = "usb_hid"
+path = "fuzz_targets/usb_hid.rs"
+test = false
+doc = false
+bench = false

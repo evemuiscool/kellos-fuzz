@@ -1,0 +1,15 @@
+== stack scan 1
+cpu 0: rip 0xffffffff80465811 rsp 0xffff900000314c50
+  <rust_os::sync::spinlock::Raw>::acquire src/sync/spinlock.rs:41
+  rust_os::memory::with::<u64, rust_os::mm::fault::handle_locked::{closure#0}> src/sync/spinlock.rs:113
+  rust_os::mm::fault::populate src/mm/fault.rs:376
+  rust_os::mm::syscalls::sys_mlockall src/mm/syscalls.rs:533
+  rust_os::syscall::dispatch src/syscall.rs:502
+cpu 1: rip 0xffffffff804657d2 rsp 0xffff9000007c92c0
+  <rust_os::sync::spinlock::Raw>::acquire src/sync/percpu.rs:80
+  rust_os::memory::with::<u64, rust_os::mm::fault::handle_locked::{closure#0}> src/sync/spinlock.rs:113
+  rust_os::mm::fault::handle_locked src/mm/fault.rs:49
+  <rust_os::sync::mutex::Mutex<rust_os::mm::VmState>>::lock src/sync/mutex.rs:51
+  rust_os::mm::fault::handle src/mm/fault.rs:34
+  rust_os::mm::fault::populate src/mm/fault.rs:378
+  rust_os::mm::syscalls::sys_mlockall src/mm/syscalls.rs:533

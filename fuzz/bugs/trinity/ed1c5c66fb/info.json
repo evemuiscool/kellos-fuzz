@@ -1,0 +1,13 @@
+{
+ "id": "ed1c5c66fb",
+ "target": "trinity",
+ "kind": "leak",
+ "location": "heap",
+ "message": "kernel heap keeps 4-8 MB after every Trinity run even after drop_caches (27 MB once); leak or uncached cache: needs per-site heap accounting",
+ "status": "open",
+ "first_seen": "2026-12-13 17:17:19",
+ "last_seen": "2026-12-14 12:16:41",
+ "hits": 10,
+ "minimized": false,
+ "checked": "2026-12-13 20:35:00"
+}

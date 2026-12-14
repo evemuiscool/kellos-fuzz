@@ -1,0 +1,13 @@
+{
+ "id": "dc85aab650",
+ "target": "trinity",
+ "kind": "hang",
+ "location": "unkillable",
+ "message": "trinity processes survived SIGKILL (timer storm 791354d; sendfile/read/write copy loops now stop on SIGKILL, repro_sendfile)",
+ "status": "FIXED",
+ "first_seen": "2026-12-13 17:28:13",
+ "last_seen": "2026-12-13 19:06:09",
+ "hits": 7,
+ "minimized": false,
+ "checked": "2026-12-13 20:35:00"
+}

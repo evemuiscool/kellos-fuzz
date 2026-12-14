@@ -1,0 +1,13 @@
+{
+ "id": "c132b4153b",
+ "target": "acpi",
+ "kind": "panic",
+ "location": "src/acpi.rs:125",
+ "message": "range end index 40 out of range for slice of length 36",
+ "status": "FIXED",
+ "first_seen": "2026-12-10 14:24:56",
+ "last_seen": "2026-12-10 14:24:56",
+ "hits": 1,
+ "minimized": true,
+ "checked": "2026-12-10 14:25:37"
+}

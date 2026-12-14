@@ -1,0 +1,13 @@
+{
+ "id": "6a18be250f",
+ "target": "trinity",
+ "kind": "hang",
+ "location": "src/timer.rs (CPU 0 timer softirq)",
+ "message": "CPU 0 timers ~5 s late while a task populates a huge mlocked mapping: syscalls run with IRQs off and populate let none in (cond_resched now opens an IRQ window); test mlock_populate_is_killable checks the stall",
+ "status": "FIXED",
+ "first_seen": "2026-12-13 18:00:00",
+ "last_seen": "2026-12-13 18:00:00",
+ "hits": 1,
+ "minimized": true,
+ "checked": "2026-12-13 20:35:00"
+}

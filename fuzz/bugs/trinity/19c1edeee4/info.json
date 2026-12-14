@@ -1,0 +1,13 @@
+{
+ "id": "19c1edeee4",
+ "target": "trinity",
+ "kind": "hang",
+ "location": "rust_os::mm::syscalls::sys_mlockall",
+ "message": "mlock/mlockall populate of MAP_SHARED anon > RAM: unkillable, every CPU frozen (reclaim rescanned whole LRU, IRQs off, per fault); then OOM panic freeing it",
+ "status": "FIXED",
+ "first_seen": "2026-12-13 17:16:47",
+ "last_seen": "2026-12-13 20:22:32",
+ "hits": 1,
+ "minimized": true,
+ "checked": "2026-12-13 20:35:00"
+}

@@ -1,0 +1,1900 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[fbcon] 1280x800 Bgr, 4 B/pixel, stride 1280: 160x50 cells (font 8x16 x1)
+[mem] PML4[256] 0xffff800000000000 -> 0x1e2000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[257] 0xffff808000000000 -> 0x3e3000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[288] 0xffff900000000000 -> 0x7f7ff000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[320] 0xffffa00000000000 -> 0x7f4ec000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[384] 0xffffc00000000000 -> 0x7e93e000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[448] 0xffffe00000000000 -> 0x5e5000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[449] 0xffffe08000000000 -> 0x1de000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[511] 0xffffff8000000000 -> 0x102000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[fbcon] framebuffer 0x80000000 (+0x3e8000) remapped write-combining at 0xffffc00000001000
+[mtrr] enabled, default type WB, 2 variable range(s) in use
+[mtrr]   0x0080000000..0x0100000000 UC
+[mtrr]   0xc000000000..0xe000000000 UC
+[acpi] ACPI rev 2 oem BOCHS at 0x7f77e014, XSDT 0x7f77d0e8, tables: FACP APIC HPET MCFG WAET BGRT; MADT: 4 cpu, 1 ioapic, 5 iso, 1 nmi, lapic 0xfee00000; MCFG 0xe0000000 buses 0-255; HPET 0xfed00000; FADT rev 3 boot_arch 0x2 (8042 yes, VGA yes, CMOS yes), PM timer 0x608/24
+[timer] clock event: LAPIC one-shot
+[apic] LAPIC id 0 v0x14 at 0xfee00000, timer 62514 kHz (count 625150), I/O APIC id 0 GSIs 0-23
+[pci] ECAM at 0xe0000000, buses 0-255 (4 KiB config space)
+[ps2] controller and keyboard ok; keyboard IRQ 1 -> vector 0x30
+[ps2] mouse on the aux port (ImPS/2 wheel); IRQ 12 -> vector 0x31
+[serial] COM1 115200 baud, IRQ 4 -> vector 0x32, buffered
+[iommu] no IVRS table (no AMD IOMMU, or it is disabled in the firmware)
+[input] event0: AT Translated Set 2 keyboard
+[input] event1: ImPS/2 Generic Wheel Mouse
+[hw] skipped xhci: no USB 3 (xHCI) controller
+[ramdisk] none loaded
+[ahci] 8086:2922 AHCI 1.0, 6 ports (PI 0x3f), 32 slots, 64-bit true
+[ahci] MSI vector 51
+[block] ahci0p0: 25 MiB "QEMU HARDDISK"
+[block] ahci0p0-part1: 25 MiB gpt "boot" (EFI system)
+[block] ahci0p1: 1139 MiB "QEMU HARDDISK"
+[ahci] port 2: not an ATA disk (signature 0xeb140101)
+[ahci] controller 0 (8086:2922): 2 disk(s)
+[nvme] no NVMe controller
+[hw] skipped ata: no legacy IDE controller/disk at 0x1F0
+[net] lo up
+[net] eth0: e1000 52:54:00:12:34:56, INTx line 11
+[net] eth0 up
+[dhcp] offer 10.0.2.15 from 10.0.2.2
+[ipv6] 2: SLAAC address fec0::5054:ff:fe12:3456/64 from fe80::2
+[ipv6] 2: default router fe80::2
+[dhcp] bound 10.0.2.15/24 gateway 10.0.2.2 dns 10.0.2.3 lease 86400 s (server 10.0.2.2)
+[smp] cpu 1 up (APIC ID 1)
+[smp] cpu 2 up (APIC ID 2)
+[smp] cpu 3 up (APIC ID 3)
+[smp] 4 CPUs online (3 started, APIC IDs [0, 1, 2, 3])
+[serial] kernel up
+[proc] spawned pid 8 (/bin/bash)
+Welcome to rust-os! Programs live in /bin (try: ls /bin).
+The shell is GNU bash (BusyBox ash is /bin/sh). Python: python3. /disk: ext2 (see /proc/mounts).
+[proc] pid 9 exited, wstatus 0x0
+[proc] pid 10 exited, wstatus 0x0
+@@ seed 1000
+[proc] pid 14 exited, wstatus 0x0
+[proc] pid 15 exited, wstatus 0x0
+[proc] pid 16 exited, wstatus 0x0
+[proc] pid 13 exited, wstatus 0x0
+@@ mem-before MemFree: 2025092 kB Cached: 1720 kB HeapTotal: 16384 kB HeapFree: 14394 kB 
+[proc] pid 17 exited, wstatus 0x0
+@@ trinity-start
+[main] Marking syscall reboot (64bit:169 32bit:88) as to be disabled.
+[main] Marking syscall kexec_load (64bit:246 32bit:283) as to be disabled.
+[main] Marking 64-bit syscall kexec_file_load (320) as to be disabled.
+[main] Marking syscall init_module (64bit:175 32bit:128) as to be disabled.
+[main] Marking syscall finit_module (64bit:313 32bit:350) as to be disabled.
+[main] Marking syscall delete_module (64bit:176 32bit:129) as to be disabled.
+[main] Marking syscall swapoff (64bit:168 32bit:115) as to be disabled.
+[main] Marking syscall swapon (64bit:167 32bit:87) as to be disabled.
+[main] Marking syscall umount (64bit:166 32bit:52) as to be disabled.
+[main] Marking 32-bit syscall oldumount (22) as to be disabled.
+[main] Marking syscall pivot_root (64bit:155 32bit:217) as to be disabled.
+[main] Marking syscall chroot (64bit:161 32bit:61) as to be disabled.
+[main] Marking syscall fchroot (64bit:472 32bit:472) as to be disabled.
+[load-bases] trinity: 0x0
+Trinity 2026.05  Dave Jones <davej@codemonkey.org.uk>
+[main] build_hash=25841125eb56
+[main] picker_mode=bandit-ucb1 slot partition: alt_op=2 explorer=0 bandit=2 (of 4)
+[main] rlimit: MEMLOCK=unlimited
+[main] rlimit: NOFILE=1024
+[main] rlimit: NPROC=160
+[main] rlimit: AS=8589934592
+image-segments: only 1 writable PT_LOAD segment registered (expected >=2: main exe data + libc data); trinity's static state may not be protected from fuzzed mmap/munmap/mprotect
+[main] Using user passed random seed: 1000.
+[main] type-graph: allocated 2048 publish slots, 4096 edge slots (213056 B)
+[main] struct catalog: registered sched_attr (10 fields, 56 bytes)
+[main] struct catalog: registered clone_args (11 fields, 88 bytes)
+[main] struct catalog: registered rlimit (2 fields, 16 bytes)
+[main] struct catalog: registered epoll_event (1 fields, 12 bytes)
+[main] struct catalog: registered perf_event_attr (30 fields, 176 bytes)
+[main] struct catalog: registered bpf_attr (0 fields, 152 bytes)
+[main] struct catalog: registered mount_attr (4 fields, 32 bytes)
+[main] struct catalog: registered utimbuf (2 fields, 16 bytes)
+[main] struct catalog: registered flock (5 fields, 32 bytes)
+[main] struct catalog: registered timeval (2 fields, 16 bytes)
+[main] struct catalog: registered f_owner_ex (2 fields, 8 bytes)
+[main] struct catalog: registered linger (2 fields, 8 bytes)
+[main] struct catalog: registered ip_mreqn (3 fields, 12 bytes)
+[main] struct catalog: registered ipv6_mreq (2 fields, 20 bytes)
+[main] struct catalog: registered packet_mreq (4 fields, 16 bytes)
+[main] struct catalog: registered group_req_ip (2 fields, 136 bytes)
+[main] struct catalog: registered group_req_ipv6 (2 fields, 136 bytes)
+[main] struct catalog: registered sctp_initmsg (4 fields, 8 bytes)
+[main] struct catalog: registered sctp_rtoinfo (4 fields, 16 bytes)
+[main] struct catalog: registered sctp_assocparams (6 fields, 20 bytes)
+[main] struct catalog: registered sctp_setadaptation (1 fields, 4 bytes)
+[main] struct catalog: registered sctp_assoc_value (2 fields, 8 bytes)
+[main] struct catalog: registered sctp_sndinfo (5 fields, 16 bytes)
+[main] struct catalog: registered sctp_sndrcvinfo (9 fields, 32 bytes)
+[main] struct catalog: registered sctp_event_subscribe (14 fields, 14 bytes)
+[main] struct catalog: registered sctp_authchunk (1 fields, 1 bytes)
+[main] struct catalog: registered sctp_sack_info (3 fields, 12 bytes)
+[main] struct catalog: registered sctp_authkeyid (2 fields, 8 bytes)
+[main] struct catalog: registered sctp_default_prinfo (3 fields, 12 bytes)
+[main] struct catalog: registered sctp_add_streams (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_stream_value (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_event (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_paddrthlds (4 fields, 144 bytes)
+[main] struct catalog: registered sctp_paddrthlds_v2 (5 fields, 144 bytes)
+[main] struct catalog: registered sctp_udpencaps (3 fields, 144 bytes)
+[main] struct catalog: registered sctp_paddrparams (9 fields, 156 bytes)
+[main] struct catalog: registered sctp_probeinterval (3 fields, 144 bytes)
+[main] struct catalog: registered sctp_prim (2 fields, 132 bytes)
+[main] struct catalog: registered file_handle (2 fields, 8 bytes)
+[main] struct catalog: registered group_source_req_ip (3 fields, 264 bytes)
+[main] struct catalog: registered group_source_req_ipv6 (3 fields, 264 bytes)
+[main] struct catalog: registered ip_mreq_source (3 fields, 12 bytes)
+[main] struct catalog: registered sockaddr_in_mcast (2 fields, 16 bytes)
+[main] struct catalog: registered sockaddr_in6_mcast (2 fields, 28 bytes)
+[main] KCOV: blob-corpus allocated (256 KB, 64 slots, 4096 B/slot)
+deferred_free: open(/proc/sys/vm/max_map_count) failed: No such file or directory; using default 65536
+[main] mainpid=18
+[main] seed=0x3e8
+[main] Marking syscall read (64bit:0 32bit:3) as to be enabled.
+[main] Marking syscall write (64bit:1 32bit:4) as to be enabled.
+[main] Marking syscall open (64bit:2 32bit:5) as to be enabled.
+[main] close is marked as AVOID. Skipping
+[main] close is marked as AVOID. Skipping
+[main] Marking syscall close (64bit:3 32bit:6) as to be enabled.
+[main] Marking syscall creat (64bit:85 32bit:8) as to be enabled.
+[main] Marking syscall link (64bit:86 32bit:9) as to be enabled.
+[main] Marking syscall unlink (64bit:87 32bit:10) as to be enabled.
+[main] execve is marked as AVOID. Skipping
+[main] execve is marked as AVOID. Skipping
+[main] Marking syscall execve (64bit:59 32bit:11) as to be enabled.
+[main] Marking syscall chdir (64bit:80 32bit:12) as to be enabled.
+[main] Marking syscall mknod (64bit:133 32bit:14) as to be enabled.
+[main] Marking syscall chmod (64bit:90 32bit:15) as to be enabled.
+[main] Marking 32-bit syscall lchown16 (16) as to be enabled.
+[main] Marking 32-bit syscall stat (18) as to be enabled.
+[main] Marking syscall lseek (64bit:8 32bit:19) as to be enabled.
+[main] Marking syscall mount (64bit:165 32bit:21) as to be enabled.
+[main] Marking 32-bit syscall oldumount (22) as to be enabled.
+[main] Marking syscall access (64bit:21 32bit:33) as to be enabled.
+[main] sync is marked as AVOID. Skipping
+[main] sync is marked as AVOID. Skipping
+[main] Marking syscall sync (64bit:162 32bit:36) as to be enabled.
+[main] Marking syscall rename (64bit:82 32bit:38) as to be enabled.
+[main] Marking syscall mkdir (64bit:83 32bit:39) as to be enabled.
+[main] Marking syscall rmdir (64bit:84 32bit:40) as to be enabled.
+[main] Marking syscall dup (64bit:32 32bit:41) as to be enabled.
+[main] Marking syscall pipe (64bit:22 32bit:42) as to be enabled.
+[main] Marking syscall acct (64bit:163 32bit:51) as to be enabled.
+[main] Marking syscall umount (64bit:166 32bit:52) as to be enabled.
+[main] Marking syscall ioctl (64bit:16 32bit:54) as to be enabled.
+[main] Marking syscall fcntl (64bit:72 32bit:55) as to be enabled.
+[main] Marking syscall chroot (64bit:161 32bit:61) as to be enabled.
+[main] Marking syscall ustat (64bit:136 32bit:62) as to be enabled.
+[main] Marking syscall dup2 (64bit:33 32bit:63) as to be enabled.
+[main] Marking syscall select (64bit:23 32bit:82) as to be enabled.
+[main] Marking syscall symlink (64bit:88 32bit:83) as to be enabled.
+[main] Marking 32-bit syscall lstat (84) as to be enabled.
+[main] Marking syscall readlink (64bit:89 32bit:85) as to be enabled.
+[main] Marking syscall uselib (64bit:134 32bit:86) as to be enabled.
+[main] Marking syscall swapon (64bit:167 32bit:87) as to be enabled.
+[main] Marking 32-bit syscall old_readdir (89) as to be enabled.
+[main] Marking syscall truncate (64bit:76 32bit:92) as to be enabled.
+[main] Marking syscall ftruncate (64bit:77 32bit:93) as to be enabled.
+[main] Marking syscall fchmod (64bit:91 32bit:94) as to be enabled.
+[main] Marking 32-bit syscall fchown16 (95) as to be enabled.
+[main] Marking syscall statfs (64bit:137 32bit:99) as to be enabled.
+[main] Marking syscall fstatfs (64bit:138 32bit:100) as to be enabled.
+[main] Marking syscall newstat (64bit:4 32bit:106) as to be enabled.
+[main] Marking syscall newlstat (64bit:6 32bit:107) as to be enabled.
+[main] Marking syscall newfstat (64bit:5 32bit:108) as to be enabled.
+[main] Marking syscall swapoff (64bit:168 32bit:115) as to be enabled.
+[main] Marking syscall fsync (64bit:74 32bit:118) as to be enabled.
+[main] Marking syscall quotactl (64bit:179 32bit:131) as to be enabled.
+[main] Marking syscall fchdir (64bit:81 32bit:133) as to be enabled.
+[main] Marking 32-bit syscall llseek (140) as to be enabled.
+[main] Marking syscall getdents (64bit:78 32bit:141) as to be enabled.
+[main] Marking syscall select (64bit:23 32bit:82) as to be enabled.
+[main] Marking syscall flock (64bit:73 32bit:143) as to be enabled.
+[main] Marking syscall readv (64bit:19 32bit:145) as to be enabled.
+[main] Marking syscall writev (64bit:20 32bit:146) as to be enabled.
+[main] Marking syscall fdatasync (64bit:75 32bit:148) as to be enabled.
+[main] Marking syscall poll (64bit:7 32bit:168) as to be enabled.
+[main] Marking syscall pread64 (64bit:17 32bit:180) as to be enabled.
+[main] Marking syscall pwrite64 (64bit:18 32bit:181) as to be enabled.
+[main] Marking syscall chown (64bit:92 32bit:182) as to be enabled.
+[main] Marking syscall getcwd (64bit:79 32bit:183) as to be enabled.
+[main] Marking syscall sendfile (64bit:40 32bit:187) as to be enabled.
+[main] Marking 32-bit syscall truncate64 (193) as to be enabled.
+[main] Marking 32-bit syscall ftruncate64 (194) as to be enabled.
+[main] Marking 32-bit syscall stat64 (195) as to be enabled.
+[main] Marking 32-bit syscall lstat64 (196) as to be enabled.
+[main] Marking 32-bit syscall fstat64 (197) as to be enabled.
+[main] Marking syscall lchown (64bit:94 32bit:198) as to be enabled.
+[main] Marking syscall fchown (64bit:93 32bit:207) as to be enabled.
+[main] Marking syscall chown (64bit:92 32bit:182) as to be enabled.
+[main] Marking syscall pivot_root (64bit:155 32bit:217) as to be enabled.
+[main] Marking syscall getdents64 (64bit:217 32bit:220) as to be enabled.
+[main] Marking syscall fcntl (64bit:72 32bit:55) as to be enabled.
+[main] Marking syscall readahead (64bit:187 32bit:225) as to be enabled.
+[main] Marking syscall setxattr (64bit:188 32bit:226) as to be enabled.
+[main] Marking syscall lsetxattr (64bit:189 32bit:227) as to be enabled.
+[main] Marking syscall fsetxattr (64bit:190 32bit:228) as to be enabled.
+[main] Marking syscall getxattr (64bit:191 32bit:229) as to be enabled.
+[main] Marking syscall lgetxattr (64bit:192 32bit:230) as to be enabled.
+[main] Marking syscall fgetxattr (64bit:193 32bit:231) as to be enabled.
+[main] Marking syscall listxattr (64bit:194 32bit:232) as to be enabled.
+[main] Marking syscall llistxattr (64bit:195 32bit:233) as to be enabled.
+[main] Marking syscall flistxattr (64bit:196 32bit:234) as to be enabled.
+[main] Marking syscall removexattr (64bit:197 32bit:235) as to be enabled.
+[main] Marking syscall lremovexattr (64bit:198 32bit:236) as to be enabled.
+[main] Marking syscall fremovexattr (64bit:199 32bit:237) as to be enabled.
+[main] Marking 32-bit syscall sendfile64 (239) as to be enabled.
+[main] Marking syscall io_setup (64bit:206 32bit:245) as to be enabled.
+[main] Marking syscall io_destroy (64bit:207 32bit:246) as to be enabled.
+[main] Marking syscall io_getevents (64bit:208 32bit:247) as to be enabled.
+[main] Marking syscall io_submit (64bit:209 32bit:248) as to be enabled.
+[main] Marking syscall io_cancel (64bit:210 32bit:249) as to be enabled.
+[main] Marking syscall fadvise64 (64bit:221 32bit:250) as to be enabled.
+[main] Marking syscall lookup_dcookie (64bit:212 32bit:253) as to be enabled.
+[main] Marking syscall epoll_create (64bit:213 32bit:254) as to be enabled.
+[main] Marking syscall epoll_ctl (64bit:233 32bit:255) as to be enabled.
+[main] Marking syscall epoll_wait (64bit:232 32bit:256) as to be enabled.
+[main] Marking 32-bit syscall statfs64 (268) as to be enabled.
+[main] Marking 32-bit syscall fstatfs64 (269) as to be enabled.
+[main] Marking 32-bit syscall fadvise64_64 (272) as to be enabled.
+[main] Marking syscall inotify_init (64bit:253 32bit:291) as to be enabled.
+[main] Marking syscall inotify_add_watch (64bit:254 32bit:292) as to be enabled.
+[main] Marking syscall inotify_rm_watch (64bit:255 32bit:293) as to be enabled.
+[main] Marking syscall openat (64bit:257 32bit:295) as to be enabled.
+[main] Marking syscall mkdirat (64bit:258 32bit:296) as to be enabled.
+[main] Marking syscall mknodat (64bit:259 32bit:297) as to be enabled.
+[main] Marking syscall fchownat (64bit:260 32bit:298) as to be enabled.
+[main] Marking 32-bit syscall fstatat64 (300) as to be enabled.
+[main] Marking syscall unlinkat (64bit:263 32bit:301) as to be enabled.
+[main] Marking syscall renameat (64bit:264 32bit:302) as to be enabled.
+[main] Marking syscall linkat (64bit:265 32bit:303) as to be enabled.
+[main] Marking syscall symlinkat (64bit:266 32bit:304) as to be enabled.
+[main] Marking syscall readlinkat (64bit:267 32bit:305) as to be enabled.
+[main] Marking syscall fchmodat (64bit:268 32bit:306) as to be enabled.
+[main] Marking syscall faccessat (64bit:269 32bit:307) as to be enabled.
+[main] Marking syscall pselect6 (64bit:270 32bit:308) as to be enabled.
+[main] Marking syscall ppoll (64bit:271 32bit:309) as to be enabled.
+[main] Marking syscall splice (64bit:275 32bit:313) as to be enabled.
+[main] Marking syscall sync_file_range (64bit:277 32bit:314) as to be enabled.
+[main] Marking syscall tee (64bit:276 32bit:315) as to be enabled.
+[main] Marking syscall epoll_pwait (64bit:281 32bit:319) as to be enabled.
+[main] Marking syscall fallocate (64bit:285 32bit:324) as to be enabled.
+[main] Marking syscall epoll_create1 (64bit:291 32bit:329) as to be enabled.
+[main] Marking syscall dup3 (64bit:292 32bit:330) as to be enabled.
+[main] Marking syscall pipe2 (64bit:293 32bit:331) as to be enabled.
+[main] Marking syscall inotify_init1 (64bit:294 32bit:332) as to be enabled.
+[main] Marking syscall preadv (64bit:295 32bit:333) as to be enabled.
+[main] Marking syscall pwritev (64bit:296 32bit:334) as to be enabled.
+[main] Marking syscall fanotify_init (64bit:300 32bit:338) as to be enabled.
+[main] Marking syscall fanotify_mark (64bit:301 32bit:339) as to be enabled.
+[main] Marking syscall name_to_handle_at (64bit:303 32bit:341) as to be enabled.
+[main] Marking syscall open_by_handle_at (64bit:304 32bit:342) as to be enabled.
+[main] Marking syscall syncfs (64bit:306 32bit:344) as to be enabled.
+[main] Marking syscall renameat2 (64bit:316 32bit:353) as to be enabled.
+[main] Marking syscall memfd_create (64bit:319 32bit:356) as to be enabled.
+[main] execveat is marked as AVOID. Skipping
+[main] execveat is marked as AVOID. Skipping
+[main] Marking syscall execveat (64bit:322 32bit:358) as to be enabled.
+[main] Marking syscall copy_file_range (64bit:326 32bit:377) as to be enabled.
+[main] Marking syscall preadv2 (64bit:327 32bit:378) as to be enabled.
+[main] Marking syscall pwritev2 (64bit:328 32bit:379) as to be enabled.
+[main] Marking syscall statx (64bit:332 32bit:383) as to be enabled.
+[main] Marking syscall io_pgetevents (64bit:333 32bit:385) as to be enabled.
+[main] Marking syscall pselect6 (64bit:270 32bit:308) as to be enabled.
+[main] Marking syscall ppoll (64bit:271 32bit:309) as to be enabled.
+[main] Marking syscall io_pgetevents (64bit:333 32bit:385) as to be enabled.
+[main] Marking syscall open_tree (64bit:428 32bit:428) as to be enabled.
+[main] Marking syscall move_mount (64bit:429 32bit:429) as to be enabled.
+[main] Marking syscall fsopen (64bit:430 32bit:430) as to be enabled.
+[main] Marking syscall fsconfig (64bit:431 32bit:431) as to be enabled.
+[main] Marking syscall fsmount (64bit:432 32bit:432) as to be enabled.
+[main] Marking syscall fspick (64bit:433 32bit:433) as to be enabled.
+[main] Marking syscall close_range (64bit:436 32bit:436) as to be enabled.
+[main] Marking syscall openat2 (64bit:437 32bit:437) as to be enabled.
+[main] Marking syscall faccessat2 (64bit:439 32bit:439) as to be enabled.
+[main] Marking syscall epoll_pwait2 (64bit:441 32bit:441) as to be enabled.
+[main] Marking syscall mount_setattr (64bit:442 32bit:442) as to be enabled.
+[main] Marking syscall quotactl_fd (64bit:443 32bit:443) as to be enabled.
+[main] Marking syscall memfd_secret (64bit:447 32bit:447) as to be enabled.
+[main] Marking syscall cachestat (64bit:451 32bit:451) as to be enabled.
+[main] Marking syscall fchmodat2 (64bit:452 32bit:452) as to be enabled.
+[main] Marking syscall statmount (64bit:457 32bit:457) as to be enabled.
+[main] Marking syscall listmount (64bit:458 32bit:458) as to be enabled.
+[main] Marking syscall setxattrat (64bit:463 32bit:463) as to be enabled.
+[main] Marking syscall getxattrat (64bit:464 32bit:464) as to be enabled.
+[main] Marking syscall listxattrat (64bit:465 32bit:465) as to be enabled.
+[main] Marking syscall removexattrat (64bit:466 32bit:466) as to be enabled.
+[main] Marking syscall open_tree_attr (64bit:467 32bit:467) as to be enabled.
+[main] Marking syscall file_getattr (64bit:468 32bit:468) as to be enabled.
+[main] Marking syscall file_setattr (64bit:469 32bit:469) as to be enabled.
+[main] Marking syscall fchroot (64bit:472 32bit:472) as to be enabled.
+Found 160 32-bit syscalls in group
+[main] Marking syscall read (64bit:0 32bit:3) as to be enabled.
+[main] Marking syscall write (64bit:1 32bit:4) as to be enabled.
+[main] Marking syscall open (64bit:2 32bit:5) as to be enabled.
+[main] close is marked as AVOID. Skipping
+[main] close is marked as AVOID. Skipping
+[main] Marking syscall close (64bit:3 32bit:6) as to be enabled.
+[main] Marking syscall newstat (64bit:4 32bit:106) as to be enabled.
+[main] Marking syscall newfstat (64bit:5 32bit:108) as to be enabled.
+[main] Marking syscall newlstat (64bit:6 32bit:107) as to be enabled.
+[main] Marking syscall poll (64bit:7 32bit:168) as to be enabled.
+[main] Marking syscall lseek (64bit:8 32bit:19) as to be enabled.
+[main] Marking syscall ioctl (64bit:16 32bit:54) as to be enabled.
+[main] Marking syscall pread64 (64bit:17 32bit:180) as to be enabled.
+[main] Marking syscall pwrite64 (64bit:18 32bit:181) as to be enabled.
+[main] Marking syscall readv (64bit:19 32bit:145) as to be enabled.
+[main] Marking syscall writev (64bit:20 32bit:146) as to be enabled.
+[main] Marking syscall access (64bit:21 32bit:33) as to be enabled.
+[main] Marking syscall pipe (64bit:22 32bit:42) as to be enabled.
+[main] Marking syscall select (64bit:23 32bit:82) as to be enabled.
+[main] Marking syscall dup (64bit:32 32bit:41) as to be enabled.
+[main] Marking syscall dup2 (64bit:33 32bit:63) as to be enabled.
+[main] Marking syscall sendfile (64bit:40 32bit:187) as to be enabled.
+[main] execve is marked as AVOID. Skipping
+[main] execve is marked as AVOID. Skipping
+[main] Marking syscall execve (64bit:59 32bit:11) as to be enabled.
+[main] Marking syscall fcntl (64bit:72 32bit:55) as to be enabled.
+[main] Marking syscall flock (64bit:73 32bit:143) as to be enabled.
+[main] Marking syscall fsync (64bit:74 32bit:118) as to be enabled.
+[main] Marking syscall fdatasync (64bit:75 32bit:148) as to be enabled.
+[main] Marking syscall truncate (64bit:76 32bit:92) as to be enabled.
+[main] Marking syscall ftruncate (64bit:77 32bit:93) as to be enabled.
+[main] Marking syscall getdents (64bit:78 32bit:141) as to be enabled.
+[main] Marking syscall getcwd (64bit:79 32bit:183) as to be enabled.
+[main] Marking syscall chdir (64bit:80 32bit:12) as to be enabled.
+[main] Marking syscall fchdir (64bit:81 32bit:133) as to be enabled.
+[main] Marking syscall rename (64bit:82 32bit:38) as to be enabled.
+[main] Marking syscall mkdir (64bit:83 32bit:39) as to be enabled.
+[main] Marking syscall rmdir (64bit:84 32bit:40) as to be enabled.
+[main] Marking syscall creat (64bit:85 32bit:8) as to be enabled.
+[main] Marking syscall link (64bit:86 32bit:9) as to be enabled.
+[main] Marking syscall unlink (64bit:87 32bit:10) as to be enabled.
+[main] Marking syscall symlink (64bit:88 32bit:83) as to be enabled.
+[main] Marking syscall readlink (64bit:89 32bit:85) as to be enabled.
+[main] Marking syscall chmod (64bit:90 32bit:15) as to be enabled.
+[main] Marking syscall fchmod (64bit:91 32bit:94) as to be enabled.
+[main] Marking syscall chown (64bit:92 32bit:182) as to be enabled.
+[main] Marking syscall fchown (64bit:93 32bit:207) as to be enabled.
+[main] Marking syscall lchown (64bit:94 32bit:198) as to be enabled.
+[main] Marking syscall mknod (64bit:133 32bit:14) as to be enabled.
+[main] Marking syscall uselib (64bit:134 32bit:86) as to be enabled.
+[main] Marking syscall ustat (64bit:136 32bit:62) as to be enabled.
+[main] Marking syscall statfs (64bit:137 32bit:99) as to be enabled.
+[main] Marking syscall fstatfs (64bit:138 32bit:100) as to be enabled.
+[main] Marking syscall pivot_root (64bit:155 32bit:217) as to be enabled.
+[main] Marking syscall chroot (64bit:161 32bit:61) as to be enabled.
+[main] sync is marked as AVOID. Skipping
+[main] sync is marked as AVOID. Skipping
+[main] Marking syscall sync (64bit:162 32bit:36) as to be enabled.
+[main] Marking syscall acct (64bit:163 32bit:51) as to be enabled.
+[main] Marking syscall mount (64bit:165 32bit:21) as to be enabled.
+[main] Marking syscall umount (64bit:166 32bit:52) as to be enabled.
+[main] Marking syscall swapon (64bit:167 32bit:87) as to be enabled.
+[main] Marking syscall swapoff (64bit:168 32bit:115) as to be enabled.
+[main] Marking syscall quotactl (64bit:179 32bit:131) as to be enabled.
+[main] Marking syscall readahead (64bit:187 32bit:225) as to be enabled.
+[main] Marking syscall setxattr (64bit:188 32bit:226) as to be enabled.
+[main] Marking syscall lsetxattr (64bit:189 32bit:227) as to be enabled.
+[main] Marking syscall fsetxattr (64bit:190 32bit:228) as to be enabled.
+[main] Marking syscall getxattr (64bit:191 32bit:229) as to be enabled.
+[main] Marking syscall lgetxattr (64bit:192 32bit:230) as to be enabled.
+[main] Marking syscall fgetxattr (64bit:193 32bit:231) as to be enabled.
+[main] Marking syscall listxattr (64bit:194 32bit:232) as to be enabled.
+[main] Marking syscall llistxattr (64bit:195 32bit:233) as to be enabled.
+[main] Marking syscall flistxattr (64bit:196 32bit:234) as to be enabled.
+[main] Marking syscall removexattr (64bit:197 32bit:235) as to be enabled.
+[main] Marking syscall lremovexattr (64bit:198 32bit:236) as to be enabled.
+[main] Marking syscall fremovexattr (64bit:199 32bit:237) as to be enabled.
+[main] Marking syscall io_setup (64bit:206 32bit:245) as to be enabled.
+[main] Marking syscall io_destroy (64bit:207 32bit:246) as to be enabled.
+[main] Marking syscall io_getevents (64bit:208 32bit:247) as to be enabled.
+[main] Marking syscall io_submit (64bit:209 32bit:248) as to be enabled.
+[main] Marking syscall io_cancel (64bit:210 32bit:249) as to be enabled.
+[main] Marking syscall lookup_dcookie (64bit:212 32bit:253) as to be enabled.
+[main] Marking syscall epoll_create (64bit:213 32bit:254) as to be enabled.
+[main] Marking syscall getdents64 (64bit:217 32bit:220) as to be enabled.
+[main] Marking syscall fadvise64 (64bit:221 32bit:250) as to be enabled.
+[main] Marking syscall epoll_wait (64bit:232 32bit:256) as to be enabled.
+[main] Marking syscall epoll_ctl (64bit:233 32bit:255) as to be enabled.
+[main] Marking syscall inotify_init (64bit:253 32bit:291) as to be enabled.
+[main] Marking syscall inotify_add_watch (64bit:254 32bit:292) as to be enabled.
+[main] Marking syscall inotify_rm_watch (64bit:255 32bit:293) as to be enabled.
+[main] Marking syscall openat (64bit:257 32bit:295) as to be enabled.
+[main] Marking syscall mkdirat (64bit:258 32bit:296) as to be enabled.
+[main] Marking syscall mknodat (64bit:259 32bit:297) as to be enabled.
+[main] Marking syscall fchownat (64bit:260 32bit:298) as to be enabled.
+[main] Marking 64-bit syscall newfstatat (262) as to be enabled.
+[main] Marking syscall unlinkat (64bit:263 32bit:301) as to be enabled.
+[main] Marking syscall renameat (64bit:264 32bit:302) as to be enabled.
+[main] Marking syscall linkat (64bit:265 32bit:303) as to be enabled.
+[main] Marking syscall symlinkat (64bit:266 32bit:304) as to be enabled.
+[main] Marking syscall readlinkat (64bit:267 32bit:305) as to be enabled.
+[main] Marking syscall fchmodat (64bit:268 32bit:306) as to be enabled.
+[main] Marking syscall faccessat (64bit:269 32bit:307) as to be enabled.
+[main] Marking syscall pselect6 (64bit:270 32bit:308) as to be enabled.
+[main] Marking syscall ppoll (64bit:271 32bit:309) as to be enabled.
+[main] Marking syscall splice (64bit:275 32bit:313) as to be enabled.
+[main] Marking syscall tee (64bit:276 32bit:315) as to be enabled.
+[main] Marking syscall sync_file_range (64bit:277 32bit:314) as to be enabled.
+[main] Marking syscall epoll_pwait (64bit:281 32bit:319) as to be enabled.
+[main] Marking syscall fallocate (64bit:285 32bit:324) as to be enabled.
+[main] Marking syscall epoll_create1 (64bit:291 32bit:329) as to be enabled.
+[main] Marking syscall dup3 (64bit:292 32bit:330) as to be enabled.
+[main] Marking syscall pipe2 (64bit:293 32bit:331) as to be enabled.
+[main] Marking syscall inotify_init1 (64bit:294 32bit:332) as to be enabled.
+[main] Marking syscall preadv (64bit:295 32bit:333) as to be enabled.
+[main] Marking syscall pwritev (64bit:296 32bit:334) as to be enabled.
+[main] Marking syscall fanotify_init (64bit:300 32bit:338) as to be enabled.
+[main] Marking syscall fanotify_mark (64bit:301 32bit:339) as to be enabled.
+[main] Marking syscall name_to_handle_at (64bit:303 32bit:341) as to be enabled.
+[main] Marking syscall open_by_handle_at (64bit:304 32bit:342) as to be enabled.
+[main] Marking syscall syncfs (64bit:306 32bit:344) as to be enabled.
+[main] Marking syscall renameat2 (64bit:316 32bit:353) as to be enabled.
+[main] Marking syscall memfd_create (64bit:319 32bit:356) as to be enabled.
+[main] execveat is marked as AVOID. Skipping
+[main] execveat is marked as AVOID. Skipping
+[main] Marking syscall execveat (64bit:322 32bit:358) as to be enabled.
+[main] Marking syscall copy_file_range (64bit:326 32bit:377) as to be enabled.
+[main] Marking syscall preadv2 (64bit:327 32bit:378) as to be enabled.
+[main] Marking syscall pwritev2 (64bit:328 32bit:379) as to be enabled.
+[main] Marking syscall statx (64bit:332 32bit:383) as to be enabled.
+[main] Marking syscall io_pgetevents (64bit:333 32bit:385) as to be enabled.
+[main] Marking syscall open_tree (64bit:428 32bit:428) as to be enabled.
+[main] Marking syscall move_mount (64bit:429 32bit:429) as to be enabled.
+[main] Marking syscall fsopen (64bit:430 32bit:430) as to be enabled.
+[main] Marking syscall fsconfig (64bit:431 32bit:431) as to be enabled.
+[main] Marking syscall fsmount (64bit:432 32bit:432) as to be enabled.
+[main] Marking syscall fspick (64bit:433 32bit:433) as to be enabled.
+[main] Marking syscall close_range (64bit:436 32bit:436) as to be enabled.
+[main] Marking syscall openat2 (64bit:437 32bit:437) as to be enabled.
+[main] Marking syscall faccessat2 (64bit:439 32bit:439) as to be enabled.
+[main] Marking syscall epoll_pwait2 (64bit:441 32bit:441) as to be enabled.
+[main] Marking syscall mount_setattr (64bit:442 32bit:442) as to be enabled.
+[main] Marking syscall quotactl_fd (64bit:443 32bit:443) as to be enabled.
+[main] Marking syscall memfd_secret (64bit:447 32bit:447) as to be enabled.
+[main] Marking syscall cachestat (64bit:451 32bit:451) as to be enabled.
+[main] Marking syscall fchmodat2 (64bit:452 32bit:452) as to be enabled.
+[main] Marking syscall statmount (64bit:457 32bit:457) as to be enabled.
+[main] Marking syscall listmount (64bit:458 32bit:458) as to be enabled.
+[main] Marking syscall setxattrat (64bit:463 32bit:463) as to be enabled.
+[main] Marking syscall getxattrat (64bit:464 32bit:464) as to be enabled.
+[main] Marking syscall listxattrat (64bit:465 32bit:465) as to be enabled.
+[main] Marking syscall removexattrat (64bit:466 32bit:466) as to be enabled.
+[main] Marking syscall open_tree_attr (64bit:467 32bit:467) as to be enabled.
+[main] Marking syscall file_getattr (64bit:468 32bit:468) as to be enabled.
+[main] Marking syscall file_setattr (64bit:469 32bit:469) as to be enabled.
+[main] Marking syscall fchroot (64bit:472 32bit:472) as to be enabled.
+Found 144 64-bit syscalls in group
+[main] Disabling syscalls marked as disabled by command line options
+[main] Marked 64-bit syscall pivot_root (155) as deactivated.
+[main] Marked 64-bit syscall chroot (161) as deactivated.
+[main] Marked 64-bit syscall umount (166) as deactivated.
+[main] Marked 64-bit syscall swapon (167) as deactivated.
+[main] Marked 64-bit syscall swapoff (168) as deactivated.
+[main] Marked 64-bit syscall reboot (169) as deactivated.
+[main] Marked 64-bit syscall init_module (175) as deactivated.
+[main] Marked 64-bit syscall delete_module (176) as deactivated.
+[main] Marked 64-bit syscall kexec_load (246) as deactivated.
+[main] Marked 64-bit syscall finit_module (313) as deactivated.
+[main] Marked 64-bit syscall kexec_file_load (320) as deactivated.
+[main] Marked 64-bit syscall fchroot (472) as deactivated.
+[main] Marked 32-bit syscall oldumount (22) as deactivated.
+[main] Marked 32-bit syscall umount (52) as deactivated.
+[main] Marked 32-bit syscall chroot (61) as deactivated.
+[main] Marked 32-bit syscall swapon (87) as deactivated.
+[main] Marked 32-bit syscall reboot (88) as deactivated.
+[main] Marked 32-bit syscall swapoff (115) as deactivated.
+[main] Marked 32-bit syscall init_module (128) as deactivated.
+[main] Marked 32-bit syscall delete_module (129) as deactivated.
+[main] Marked 32-bit syscall pivot_root (217) as deactivated.
+[main] Marked 32-bit syscall kexec_load (283) as deactivated.
+[main] Marked 32-bit syscall finit_module (350) as deactivated.
+[main] Marked 32-bit syscall fchroot (472) as deactivated.
+[main] 32-bit syscalls: 153 enabled, 320 disabled.  64-bit syscalls: 138 enabled, 335 disabled.
+DANGER: RUNNING AS ROOT.
+Unless you are running in a virtual machine, this could cause serious problems such as overwriting CMOS
+or similar which could potentially make this machine unbootable without a firmware reset.
+[main] THIS CLOWN GOES TO 11.
+fopen: No such file or directory
+Couldn't read pid_max from proc
+[main] Using pid_max = 4194304
+[main] Created 2MB MAP_HUGETLB shared mapping
+[main] Created 2MB MAP_HUGETLB private mapping
+[main] Created 2MB MAP_HUGETLB read-only mapping
+[main] Warning: failed to fully parse /proc/misc
+[main] Reserved 32 shared futex words.
+[main] Reserved/initialized 20 futexes.
+[syscall] unimplemented syscall 29 (pid 18)
+[syscall] unimplemented syscall 321 (pid 18)
+Error during initialization of bpf-prog
+Error during initialization of cgroup
+[main] dev_template: opened 4/13 entries
+[syscall] unimplemented syscall 425 (pid 18)
+Error during initialization of io_uring
+init_iommufd_fds: open(/dev/iommu) failed: No such file or directory
+Error during initialization of iommufd: reason=config-absent errno=2 (No such file or directory) detail=open(/dev/iommu)
+[syscall] unimplemented syscall 444 (pid 18)
+open_landlock_fd: landlock_create_ruleset(abi=1) failed: Function not implemented -- latching unsupported_landlock
+Error during initialization of landlock: reason=config-absent errno=38 (Function not implemented) detail=landlock_create_ruleset
+[syscall] unimplemented syscall 240 (pid 18)
+init_mq_fds: all 5 mq_open attempts failed: Function not implemented -- latching unsupported_mq
+Error during initialization of mq
+[main] Added 9 filenames from /dev
+[main] Added 39 filenames from /proc
+[main] Something went wrong during nftw(/sys). (-1:No such file or directory)
+[syscall] unimplemented syscall 434 (pid 18)
+Error during initialization of pidfd
+Error during initialization of scratch_block: reason=config-absent errno=0 (-) detail=mnt_ready=0
+[syscall] unimplemented syscall 317 (pid 18)
+open_seccomp_notif: seccomp(SET_MODE_FILTER, NEW_LISTENER) failed: Function not implemented
+open_seccomp_notif: seccomp(SET_MODE_FILTER, NEW_LISTENER) failed: Function not implemented
+Error during initialization of seccomp-notif: reason=config-absent errno=38 (Function not implemented) detail=seccomp(SET_MODE_FILTER, NEW_LISTENER)
+Error during initialization of sys
+Error during initialization of drm: reason=config-absent errno=0 (-) detail=no /dev/dri node opened
+[syscall] unimplemented syscall 298 (pid 18)
+init_perf_fds: perf_event_open returned ENOSYS (kernel lacks CONFIG_PERF_EVENTS)
+Error during initialization of perf: reason=config-absent errno=38 (Function not implemented) detail=perf_event_open
+Error during initialization of dmabuf: reason=config-absent errno=2 (No such file or directory) detail=/dev/dma_heap/system
+[syscall] unimplemented syscall 300 (pid 18)
+Error during initialization of fanotify
+[syscall] unimplemented syscall 430 (pid 18)
+[syscall] unimplemented syscall 447 (pid 18)
+init_memfd_secret_fds: memfd_secret() failed: Function not implemented -- latching unsupported_memfd_secret
+Error during initialization of memfd_secret
+[syscall] unimplemented syscall 428 (pid 18)
+[syscall] unimplemented syscall 323 (pid 18)
+Error during initialization of userfaultfd: reason=config-absent errno=2 (No such file or directory) detail=userfaultfd_create
+[main] Enabled 23/39 fd providers. initialized:23.
+[main] fd_provider init pool size: bpf-map = 0
+[main] fd_provider init pool size: bpf-link = 0
+[main] fd_provider init pool size: bpf-btf = 0
+[main] fd_provider init pool size: bpf-token = 0
+[main] fd_provider init pool size: canary = 8
+[main] fd_provider init pool size: dev_template = 4
+[main] fd_provider init pool size: dev = 9
+[main] fd_provider init pool size: epoll = 10
+[main] fd_provider init pool size: eventfd = 8
+[main] fd_provider init pool size: fs_ctx = 0
+[main] fd_provider init pool size: inotify = 5
+[main] fd_provider init pool size: memfd = 0
+[main] fd_provider init pool size: mount = 0
+[main] fd_provider init pool size: pagecache = 4
+[main] fd_provider init pool size: pipes = 32
+[main] fd_provider init pool size: proc = 39
+[main] fd_provider init pool size: signalfd = 4
+[main] fd_provider init pool size: sockets = 85
+[main] fd_provider init pool size: sparse-file = 8
+[main] fd_provider init pool size: testfile = 20
+[main] fd_provider init pool size: timerfd = 20
+[main] fd_provider init pool size: watch_queue = 0
+[main] fd_provider init pool size: writeable-pagecache = 8
+[main] canary queue: disabled (targeted-syscall mode -c/-r/-g); dormant_op_disabled[] used as static gate
+[syscall] unimplemented syscall 272 (pid 25)
+[proc] pid 25: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 25 exited, wstatus 0xb
+[proc] pid 26: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 26 exited, wstatus 0xb
+[proc] pid 27: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 27 exited, wstatus 0xb
+[syscall] unimplemented syscall 432 (pid 28)
+[syscall] unimplemented syscall 206 (pid 28)
+[syscall] unimplemented syscall 207 (pid 28)
+[syscall] unimplemented syscall 464 (pid 28)
+[syscall] unimplemented syscall 431 (pid 28)
+[syscall] unimplemented syscall 468 (pid 28)
+[syscall] unimplemented syscall 469 (pid 28)
+[syscall] unimplemented syscall 458 (pid 28)
+[proc] pid 28: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 28 exited, wstatus 0xb
+[syscall] unimplemented syscall 466 (pid 29)
+[syscall] unimplemented syscall 433 (pid 29)
+[syscall] unimplemented syscall 452 (pid 29)
+[proc] pid 22: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[syscall] unimplemented syscall 163 (pid 23)
+[proc] pid 22 exited, wstatus 0xb
+[syscall] unimplemented syscall 463 (pid 24)
+[proc] pid 23: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 23 exited, wstatus 0xb
+[syscall] unimplemented syscall 301 (pid 24)
+[syscall] unimplemented syscall 277 (pid 24)
+[proc] pid 24: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 24 exited, wstatus 0xb
+[syscall] unimplemented syscall 208 (pid 30)
+[syscall] unimplemented syscall 327 (pid 30)
+[syscall] unimplemented syscall 436 (pid 31)
+[proc] pid 31: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 31 exited, wstatus 0xb
+[syscall] unimplemented syscall 209 (pid 32)
+[syscall] unimplemented syscall 467 (pid 32)
+[syscall] unimplemented syscall 212 (pid 32)
+[proc] pid 33: general protection fault (rip 0x432862 /disk/bin/trinity+0x32862)
+[proc] pid 33 exited, wstatus 0xb
+[syscall] unimplemented syscall 276 (pid 32)
+[syscall] unimplemented syscall 275 (pid 32)
+[syscall] unimplemented syscall 465 (pid 32)
+[syscall] unimplemented syscall 326 (pid 32)
+[syscall] unimplemented syscall 457 (pid 32)
+[syscall] unimplemented syscall 442 (pid 34)
+[syscall] unimplemented syscall 333 (pid 32)
+[syscall] unimplemented syscall 443 (pid 34)
+[syscall] unimplemented syscall 429 (pid 34)
+[syscall] unimplemented syscall 328 (pid 34)
+[syscall] unimplemented syscall 136 (pid 34)
+[syscall] unimplemented syscall 437 (pid 32)
+[syscall] unimplemented syscall 179 (pid 32)
+[syscall] unimplemented syscall 303 (pid 34)
+[proc] pid 35 exited, wstatus 0x0
+[syscall] unimplemented syscall 134 (pid 29)
+[syscall] unimplemented syscall 304 (pid 29)
+[syscall] unimplemented syscall 210 (pid 32)
+[proc] pid 36 exited, wstatus 0x0
+[proc] pid 37 exited, wstatus 0x0
+[proc] pid 38 exited, wstatus 0x0
+[proc] pid 39 exited, wstatus 0x0
+[proc] pid 40 exited, wstatus 0x0
+[proc] pid 41 exited, wstatus 0x0
+[syscall] unimplemented syscall 451 (pid 29)
+[proc] pid 42 exited, wstatus 0x0
+[proc] pid 43 exited, wstatus 0x0
+[proc] pid 44 exited, wstatus 0x0
+[proc] pid 45 exited, wstatus 0x0
+[proc] pid 46 exited, wstatus 0x0
+[proc] pid 47 exited, wstatus 0x0
+[proc] pid 48 exited, wstatus 0x0
+[proc] pid 49 exited, wstatus 0x0
+[proc] pid 50 exited, wstatus 0x0
+[proc] pid 51 exited, wstatus 0x0
+[proc] pid 52 exited, wstatus 0x0
+[proc] pid 53 exited, wstatus 0x0
+[proc] pid 54 exited, wstatus 0x0
+[proc] pid 55 exited, wstatus 0x0
+[proc] pid 56 exited, wstatus 0x0
+[proc] pid 57 exited, wstatus 0x0
+[proc] pid 58 exited, wstatus 0x0
+[proc] pid 59 exited, wstatus 0x0
+[proc] pid 12 exited, wstatus 0x0
+[proc] pid 60 exited, wstatus 0x0
+[proc] pid 62 exited, wstatus 0x0
+[proc] pid 63 exited, wstatus 0x0
+[proc] pid 61 exited, wstatus 0x0
+@@ hb 12.03 procs 20
+[proc] pid 65 exited, wstatus 0x0
+[proc] pid 66 exited, wstatus 0x0
+[proc] pid 67 exited, wstatus 0x0
+[proc] pid 68 exited, wstatus 0x0
+[proc] pid 69 exited, wstatus 0x0
+[proc] pid 70 exited, wstatus 0x0
+[proc] pid 71 exited, wstatus 0x0
+[proc] pid 72 exited, wstatus 0x0
+[proc] pid 73 exited, wstatus 0x0
+[proc] pid 74 exited, wstatus 0x0
+[proc] pid 75 exited, wstatus 0x0
+[proc] pid 76 exited, wstatus 0x0
+[proc] pid 77 exited, wstatus 0x0
+[proc] pid 78 exited, wstatus 0x0
+[proc] pid 79 exited, wstatus 0x0
+[proc] pid 80 exited, wstatus 0x0
+[proc] pid 81 exited, wstatus 0x0
+[proc] pid 82 exited, wstatus 0x0
+[proc] pid 83 exited, wstatus 0x0
+[proc] pid 84 exited, wstatus 0x0
+[proc] pid 85 exited, wstatus 0x0
+[proc] pid 86 exited, wstatus 0x0
+[proc] pid 87 exited, wstatus 0x0
+[proc] pid 88 exited, wstatus 0x0
+[proc] pid 89 exited, wstatus 0x0
+[proc] pid 90 exited, wstatus 0x0
+[proc] pid 91 exited, wstatus 0x0
+[proc] pid 92 exited, wstatus 0x0
+[proc] pid 93 exited, wstatus 0x0
+[proc] pid 94 exited, wstatus 0x0
+[splash] nothing took the screen in 20 s: showing the console
+[proc] pid 95 exited, wstatus 0x0
+[proc] pid 64 exited, wstatus 0x0
+[proc] pid 96 exited, wstatus 0x0
+[proc] pid 98 exited, wstatus 0x0
+[proc] pid 99 exited, wstatus 0x0
+[proc] pid 97 exited, wstatus 0x0
+@@ hb 22.08 procs 20
+[proc] pid 101 exited, wstatus 0x0
+[proc] pid 102 exited, wstatus 0x0
+[proc] pid 103 exited, wstatus 0x0
+[proc] pid 104 exited, wstatus 0x0
+[proc] pid 105 exited, wstatus 0x0
+[proc] pid 106 exited, wstatus 0x0
+[proc] pid 107 exited, wstatus 0x0
+[proc] pid 108 exited, wstatus 0x0
+[proc] pid 109 exited, wstatus 0x0
+[proc] pid 110 exited, wstatus 0x0
+[proc] pid 111 exited, wstatus 0x0
+[proc] pid 112 exited, wstatus 0x0
+[proc] pid 113 exited, wstatus 0x0
+[proc] pid 114 exited, wstatus 0x0
+[proc] pid 115 exited, wstatus 0x0
+[proc] pid 116 exited, wstatus 0x0
+[proc] pid 117 exited, wstatus 0x0
+[proc] pid 118 exited, wstatus 0x0
+[proc] pid 119 exited, wstatus 0x0
+[proc] pid 120 exited, wstatus 0x0
+[proc] pid 121 exited, wstatus 0x0
+[proc] pid 122 exited, wstatus 0x0
+[proc] pid 123 exited, wstatus 0x0
+[proc] pid 124 exited, wstatus 0x0
+[proc] pid 125 exited, wstatus 0x0
+[proc] pid 100 exited, wstatus 0x0
+[proc] pid 126 exited, wstatus 0x0
+[proc] pid 128 exited, wstatus 0x0
+[proc] pid 131 exited, wstatus 0x0
+ls: /proc/128: No such file or directory
+[proc] pid 129 exited, wstatus 0x100
+[proc] pid 132 exited, wstatus 0x0
+[proc] pid 130 exited, wstatus 0x0
+[proc] pid 127 exited, wstatus 0x0
+@@ hb 34.58 procs 20
+[proc] pid 134 exited, wstatus 0x0
+[proc] pid 135 exited, wstatus 0x0
+[proc] pid 136 exited, wstatus 0x0
+[proc] pid 137 exited, wstatus 0x0
+[proc] pid 138 exited, wstatus 0x0
+[proc] pid 139 exited, wstatus 0x0
+[proc] pid 140 exited, wstatus 0x0
+[proc] pid 141 exited, wstatus 0x0
+[proc] pid 142 exited, wstatus 0x0
+[proc] pid 143 exited, wstatus 0x0
+[proc] pid 144 exited, wstatus 0x0
+[proc] pid 145 exited, wstatus 0x0
+[proc] pid 146 exited, wstatus 0x0
+[proc] pid 147 exited, wstatus 0x0
+[proc] pid 148 exited, wstatus 0x0
+[proc] pid 149 exited, wstatus 0x0
+[proc] pid 150 exited, wstatus 0x0
+[proc] pid 151 exited, wstatus 0x0
+[proc] pid 152 exited, wstatus 0x0
+[proc] pid 153 exited, wstatus 0x0
+[proc] pid 154 exited, wstatus 0x0
+[proc] pid 155 exited, wstatus 0x0
+[proc] pid 133 exited, wstatus 0x0
+[proc] pid 156 exited, wstatus 0x0
+[proc] pid 158 exited, wstatus 0x0
+[proc] pid 159 exited, wstatus 0x0
+[proc] pid 157 exited, wstatus 0x0
+@@ hb 44.69 procs 20
+[proc] pid 161 exited, wstatus 0x0
+[proc] pid 162 exited, wstatus 0x0
+[proc] pid 163 exited, wstatus 0x0
+[proc] pid 164 exited, wstatus 0x0
+[proc] pid 165 exited, wstatus 0x0
+[proc] pid 166 exited, wstatus 0x0
+[proc] pid 167 exited, wstatus 0x0
+[proc] pid 168 exited, wstatus 0x0
+[proc] pid 169 exited, wstatus 0x0
+[proc] pid 170 exited, wstatus 0x0
+[proc] pid 160 exited, wstatus 0x0
+[proc] pid 171 exited, wstatus 0x0
+[proc] pid 173 exited, wstatus 0x0
+[proc] pid 174 exited, wstatus 0x0
+[proc] pid 172 exited, wstatus 0x0
+@@ hb 54.76 procs 20
+[proc] pid 176 exited, wstatus 0x0
+[main] 10006 iterations. [HI:1029] 0/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 177 exited, wstatus 0x0
+[proc] pid 178 exited, wstatus 0x0
+[proc] pid 179 exited, wstatus 0x0
+[proc] pid 180 exited, wstatus 0x0
+[proc] pid 181 exited, wstatus 0x0
+[proc] pid 182 exited, wstatus 0x0
+[proc] pid 183 exited, wstatus 0x0
+[proc] pid 184 exited, wstatus 0x0
+[proc] pid 185 exited, wstatus 0x0
+[proc] pid 186 exited, wstatus 0x0
+[proc] pid 187 exited, wstatus 0x0
+[proc] pid 188 exited, wstatus 0x0
+[proc] pid 189 exited, wstatus 0x0
+[proc] pid 190 exited, wstatus 0x0
+[proc] pid 191 exited, wstatus 0x0
+[proc] pid 192 exited, wstatus 0x0
+[proc] pid 193 exited, wstatus 0x0
+[proc] pid 194 exited, wstatus 0x0
+[proc] pid 195 exited, wstatus 0x0
+[proc] pid 196 exited, wstatus 0x0
+[proc] pid 197 exited, wstatus 0x0
+[proc] pid 198 exited, wstatus 0x0
+[proc] pid 199 exited, wstatus 0x0
+[proc] pid 200 exited, wstatus 0x0
+[proc] pid 175 exited, wstatus 0x0
+[proc] pid 201 exited, wstatus 0x0
+[proc] pid 203 exited, wstatus 0x0
+[proc] pid 204 exited, wstatus 0x0
+[proc] pid 202 exited, wstatus 0x0
+@@ hb 64.85 procs 20
+[proc] pid 206 exited, wstatus 0x0
+[proc] pid 207 exited, wstatus 0x0
+[proc] pid 208 exited, wstatus 0x0
+[proc] pid 209 exited, wstatus 0x0
+[proc] pid 210 exited, wstatus 0x0
+[proc] pid 211 exited, wstatus 0x0
+[proc] pid 212 exited, wstatus 0x0
+[proc] pid 213 exited, wstatus 0x0
+[proc] pid 214 exited, wstatus 0x0
+[proc] pid 215 exited, wstatus 0x0
+[proc] pid 216 exited, wstatus 0x0
+[proc] pid 217 exited, wstatus 0x0
+[proc] pid 218 exited, wstatus 0x0
+[proc] pid 219 exited, wstatus 0x0
+[proc] pid 220 exited, wstatus 0x0
+[proc] pid 221 exited, wstatus 0x0
+[proc] pid 222 exited, wstatus 0x0
+[proc] pid 223 exited, wstatus 0x0
+[proc] pid 224 exited, wstatus 0x0
+[proc] pid 225 exited, wstatus 0x0
+[proc] pid 226 exited, wstatus 0x0
+[proc] pid 227 exited, wstatus 0x0
+[proc] pid 228 exited, wstatus 0x0
+[proc] pid 229 exited, wstatus 0x0
+[proc] pid 230 exited, wstatus 0x0
+[proc] pid 231 exited, wstatus 0x0
+[proc] pid 232 exited, wstatus 0x0
+[proc] pid 233 exited, wstatus 0x0
+[proc] pid 234 exited, wstatus 0x0
+[proc] pid 235 exited, wstatus 0x0
+[proc] pid 236 exited, wstatus 0x0
+[proc] pid 237 exited, wstatus 0x0
+[proc] pid 238 exited, wstatus 0x0
+[proc] pid 239 exited, wstatus 0x0
+[proc] pid 240 exited, wstatus 0x0
+[proc] pid 241 exited, wstatus 0x0
+[proc] pid 242 exited, wstatus 0x0
+[proc] pid 243 exited, wstatus 0x0
+[proc] pid 244 exited, wstatus 0x0
+[proc] pid 245 exited, wstatus 0x0
+[proc] pid 246 exited, wstatus 0x0
+[proc] pid 247 exited, wstatus 0x0
+[proc] pid 248 exited, wstatus 0x0
+[proc] pid 205 exited, wstatus 0x0
+[proc] pid 249 exited, wstatus 0x0
+[proc] pid 251 exited, wstatus 0x0
+[proc] pid 252 exited, wstatus 0x0
+[proc] pid 250 exited, wstatus 0x0
+@@ hb 74.90 procs 20
+[proc] pid 254 exited, wstatus 0x0
+[proc] pid 255 exited, wstatus 0x0
+[proc] pid 256 exited, wstatus 0x0
+[proc] pid 257 exited, wstatus 0x0
+[proc] pid 258 exited, wstatus 0x0
+[proc] pid 259 exited, wstatus 0x0
+[proc] pid 260 exited, wstatus 0x0
+[proc] pid 261 exited, wstatus 0x0
+[proc] pid 262 exited, wstatus 0x0
+[proc] pid 263 exited, wstatus 0x0
+[proc] pid 264 exited, wstatus 0x0
+[proc] pid 265 exited, wstatus 0x0
+[proc] pid 266 exited, wstatus 0x0
+[proc] pid 267 exited, wstatus 0x0
+[proc] pid 268 exited, wstatus 0x0
+[proc] pid 269 exited, wstatus 0x0
+[proc] pid 270 exited, wstatus 0x0
+[proc] pid 271 exited, wstatus 0x0
+[proc] pid 272 exited, wstatus 0x0
+[proc] pid 273 exited, wstatus 0x0
+[proc] pid 274 exited, wstatus 0x0
+[proc] pid 275 exited, wstatus 0x0
+[proc] pid 276 exited, wstatus 0x0
+[proc] pid 277 exited, wstatus 0x0
+[proc] pid 278 exited, wstatus 0x0
+[proc] pid 279 exited, wstatus 0x0
+[proc] pid 280 exited, wstatus 0x0
+[proc] pid 281 exited, wstatus 0x0
+[proc] pid 282 exited, wstatus 0x0
+[proc] pid 283 exited, wstatus 0x0
+[proc] pid 284 exited, wstatus 0x0
+[proc] pid 285 exited, wstatus 0x0
+[proc] pid 286 exited, wstatus 0x0
+[proc] pid 287 exited, wstatus 0x0
+[proc] pid 288 exited, wstatus 0x0
+[proc] pid 289 exited, wstatus 0x0
+[proc] pid 253 exited, wstatus 0x0
+[proc] pid 290 exited, wstatus 0x0
+[proc] pid 292 exited, wstatus 0x0
+[proc] pid 293 exited, wstatus 0x0
+[proc] pid 291 exited, wstatus 0x0
+@@ hb 84.96 procs 20
+[proc] pid 295 exited, wstatus 0x0
+[proc] pid 296 exited, wstatus 0x0
+[proc] pid 297 exited, wstatus 0x0
+[proc] pid 298 exited, wstatus 0x0
+[proc] pid 299 exited, wstatus 0x0
+[proc] pid 300 exited, wstatus 0x0
+[proc] pid 301 exited, wstatus 0x0
+[main] 20024 iterations. [HI:1877] 314/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 302 exited, wstatus 0x0
+[proc] pid 303 exited, wstatus 0x0
+[proc] pid 304 exited, wstatus 0x0
+[proc] pid 305 exited, wstatus 0x0
+[proc] pid 306 exited, wstatus 0x0
+[proc] pid 307 exited, wstatus 0x0
+[proc] pid 308 exited, wstatus 0x0
+[proc] pid 309 exited, wstatus 0x0
+[proc] pid 310 exited, wstatus 0x0
+[proc] pid 311 exited, wstatus 0x0
+[proc] pid 312 exited, wstatus 0x0
+[proc] pid 313 exited, wstatus 0x0
+[proc] pid 314 exited, wstatus 0x0
+[proc] pid 315 exited, wstatus 0x0
+[proc] pid 316 exited, wstatus 0x0
+[proc] pid 317 exited, wstatus 0x0
+[proc] pid 318 exited, wstatus 0x0
+[proc] pid 319 exited, wstatus 0x0
+[proc] pid 320 exited, wstatus 0x0
+[proc] pid 321 exited, wstatus 0x0
+[proc] pid 322 exited, wstatus 0x0
+[proc] pid 323 exited, wstatus 0x0
+[proc] pid 324 exited, wstatus 0x0
+[proc] pid 325 exited, wstatus 0x0
+[proc] pid 326 exited, wstatus 0x0
+[proc] pid 327 exited, wstatus 0x0
+[proc] pid 328 exited, wstatus 0x0
+[proc] pid 329 exited, wstatus 0x0
+[proc] pid 330 exited, wstatus 0x0
+[proc] pid 331 exited, wstatus 0x0
+[proc] pid 332 exited, wstatus 0x0
+[proc] pid 333 exited, wstatus 0x0
+[proc] pid 334 exited, wstatus 0x0
+[proc] pid 335 exited, wstatus 0x0
+[proc] pid 294 exited, wstatus 0x0
+[proc] pid 336 exited, wstatus 0x0
+[proc] pid 338 exited, wstatus 0x0
+[proc] pid 339 exited, wstatus 0x0
+[proc] pid 337 exited, wstatus 0x0
+@@ hb 95.01 procs 20
+[proc] pid 341 exited, wstatus 0x0
+[proc] pid 342 exited, wstatus 0x0
+[proc] pid 343 exited, wstatus 0x0
+[proc] pid 344 exited, wstatus 0x0
+[proc] pid 345 exited, wstatus 0x0
+[proc] pid 346 exited, wstatus 0x0
+[proc] pid 347 exited, wstatus 0x0
+[proc] pid 348 exited, wstatus 0x0
+[proc] pid 349 exited, wstatus 0x0
+[proc] pid 350 exited, wstatus 0x0
+[proc] pid 351 exited, wstatus 0x0
+[proc] pid 352 exited, wstatus 0x0
+[proc] pid 353 exited, wstatus 0x0
+[proc] pid 354 exited, wstatus 0x0
+[proc] pid 355 exited, wstatus 0x0
+[proc] pid 356 exited, wstatus 0x0
+[proc] pid 357 exited, wstatus 0x0
+[proc] pid 358 exited, wstatus 0x0
+[proc] pid 359 exited, wstatus 0x0
+[proc] pid 360 exited, wstatus 0x0
+[proc] pid 361 exited, wstatus 0x0
+[proc] pid 362 exited, wstatus 0x0
+[proc] pid 363 exited, wstatus 0x0
+[proc] pid 364 exited, wstatus 0x0
+[proc] pid 365 exited, wstatus 0x0
+[proc] pid 366 exited, wstatus 0x0
+[proc] pid 367 exited, wstatus 0x0
+[proc] pid 368 exited, wstatus 0x0
+[proc] pid 369 exited, wstatus 0x0
+[proc] pid 370 exited, wstatus 0x0
+[proc] pid 371 exited, wstatus 0x0
+[proc] pid 372 exited, wstatus 0x0
+[proc] pid 373 exited, wstatus 0x0
+[proc] pid 374 exited, wstatus 0x0
+[proc] pid 375 exited, wstatus 0x0
+[proc] pid 376 exited, wstatus 0x0
+[proc] pid 377 exited, wstatus 0x0
+[proc] pid 378 exited, wstatus 0x0
+[proc] pid 379 exited, wstatus 0x0
+[proc] pid 380 exited, wstatus 0x0
+[proc] pid 340 exited, wstatus 0x0
+[proc] pid 381 exited, wstatus 0x0
+[proc] pid 383 exited, wstatus 0x0
+[proc] pid 384 exited, wstatus 0x0
+[proc] pid 382 exited, wstatus 0x0
+@@ hb 105.06 procs 20
+[proc] pid 386 exited, wstatus 0x0
+[proc] pid 387 exited, wstatus 0x0
+[proc] pid 388 exited, wstatus 0x0
+[proc] pid 389 exited, wstatus 0x0
+[proc] pid 390 exited, wstatus 0x0
+[proc] pid 391 exited, wstatus 0x0
+[proc] pid 392 exited, wstatus 0x0
+[proc] pid 393 exited, wstatus 0x0
+[proc] pid 394 exited, wstatus 0x0
+[proc] pid 395 exited, wstatus 0x0
+[proc] pid 396 exited, wstatus 0x0
+[proc] pid 397 exited, wstatus 0x0
+[proc] pid 398 exited, wstatus 0x0
+[proc] pid 399 exited, wstatus 0x0
+[proc] pid 400 exited, wstatus 0x0
+[proc] pid 401 exited, wstatus 0x0
+[proc] pid 402 exited, wstatus 0x0
+[proc] pid 403 exited, wstatus 0x0
+[proc] pid 404 exited, wstatus 0x0
+[proc] pid 405 exited, wstatus 0x0
+[proc] pid 406 exited, wstatus 0x0
+[proc] pid 407 exited, wstatus 0x0
+[proc] pid 408 exited, wstatus 0x0
+[proc] pid 409 exited, wstatus 0x0
+[proc] pid 410 exited, wstatus 0x0
+[proc] pid 411 exited, wstatus 0x0
+[proc] pid 412 exited, wstatus 0x0
+[proc] pid 413 exited, wstatus 0x0
+[proc] pid 414 exited, wstatus 0x0
+[proc] pid 415 exited, wstatus 0x0
+[proc] pid 416 exited, wstatus 0x0
+[proc] pid 417 exited, wstatus 0x0
+[proc] pid 385 exited, wstatus 0x0
+[proc] pid 418 exited, wstatus 0x0
+[proc] pid 420 exited, wstatus 0x0
+[proc] pid 421 exited, wstatus 0x0
+[proc] pid 419 exited, wstatus 0x0
+@@ hb 115.10 procs 19
+[proc] pid 423 exited, wstatus 0x0
+[proc] pid 424 exited, wstatus 0x0
+[proc] pid 425 exited, wstatus 0x0
+[proc] pid 426 exited, wstatus 0x0
+[proc] pid 427 exited, wstatus 0x0
+[proc] pid 428 exited, wstatus 0x0
+[proc] pid 429 exited, wstatus 0x0
+[proc] pid 430 exited, wstatus 0x0
+[proc] pid 431 exited, wstatus 0x0
+[proc] pid 432 exited, wstatus 0x0
+[proc] pid 433 exited, wstatus 0x0
+[proc] pid 434 exited, wstatus 0x0
+[main] 30061 iterations. [HI:2573] 335/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 435 exited, wstatus 0x0
+[proc] pid 436 exited, wstatus 0x0
+[proc] pid 437 exited, wstatus 0x0
+[proc] pid 438 exited, wstatus 0x0
+[proc] pid 439 exited, wstatus 0x0
+[proc] pid 440 exited, wstatus 0x0
+[proc] pid 441 exited, wstatus 0x0
+[proc] pid 442 exited, wstatus 0x0
+[proc] pid 443 exited, wstatus 0x0
+[proc] pid 444 exited, wstatus 0x0
+[proc] pid 445 exited, wstatus 0x0
+[proc] pid 446 exited, wstatus 0x0
+[proc] pid 447 exited, wstatus 0x0
+[proc] pid 448 exited, wstatus 0x0
+[proc] pid 449 exited, wstatus 0x0
+[proc] pid 450 exited, wstatus 0x0
+[proc] pid 451 exited, wstatus 0x0
+[proc] pid 452 exited, wstatus 0x0
+[proc] pid 453 exited, wstatus 0x0
+[proc] pid 454 exited, wstatus 0x0
+[proc] pid 455 exited, wstatus 0x0
+[proc] pid 456 exited, wstatus 0x0
+[proc] pid 457 exited, wstatus 0x0
+[proc] pid 458 exited, wstatus 0x0
+[proc] pid 459 exited, wstatus 0x0
+[proc] pid 460 exited, wstatus 0x0
+[proc] pid 461 exited, wstatus 0x0
+[proc] pid 462 exited, wstatus 0x0
+[proc] pid 463 exited, wstatus 0x0
+[proc] pid 464 exited, wstatus 0x0
+[proc] pid 465 exited, wstatus 0x0
+[proc] pid 466 exited, wstatus 0x0
+[proc] pid 422 exited, wstatus 0x0
+[proc] pid 467 exited, wstatus 0x0
+[proc] pid 469 exited, wstatus 0x0
+[proc] pid 470 exited, wstatus 0x0
+[proc] pid 468 exited, wstatus 0x0
+@@ hb 125.15 procs 20
+[proc] pid 472 exited, wstatus 0x0
+[proc] pid 473 exited, wstatus 0x0
+[proc] pid 474 exited, wstatus 0x0
+[proc] pid 475 exited, wstatus 0x0
+[proc] pid 476 exited, wstatus 0x0
+[proc] pid 477 exited, wstatus 0x0
+[proc] pid 478 exited, wstatus 0x0
+[proc] pid 479 exited, wstatus 0x0
+[proc] pid 480 exited, wstatus 0x0
+[proc] pid 481 exited, wstatus 0x0
+[proc] pid 482 exited, wstatus 0x0
+[proc] pid 483 exited, wstatus 0x0
+[proc] pid 484 exited, wstatus 0x0
+[proc] pid 485 exited, wstatus 0x0
+[proc] pid 486 exited, wstatus 0x0
+[proc] pid 487 exited, wstatus 0x0
+[proc] pid 488 exited, wstatus 0x0
+[proc] pid 489 exited, wstatus 0x0
+[proc] pid 490 exited, wstatus 0x0
+[proc] pid 491 exited, wstatus 0x0
+[proc] pid 492 exited, wstatus 0x0
+[proc] pid 493 exited, wstatus 0x0
+[proc] pid 494 exited, wstatus 0x0
+[proc] pid 495 exited, wstatus 0x0
+[proc] pid 496 exited, wstatus 0x0
+[proc] pid 497 exited, wstatus 0x0
+[proc] pid 498 exited, wstatus 0x0
+[proc] pid 499 exited, wstatus 0x0
+[proc] pid 500 exited, wstatus 0x0
+[proc] pid 501 exited, wstatus 0x0
+[proc] pid 502 exited, wstatus 0x0
+[proc] pid 503 exited, wstatus 0x0
+[proc] pid 504 exited, wstatus 0x0
+[proc] pid 505 exited, wstatus 0x0
+[proc] pid 471 exited, wstatus 0x0
+[proc] pid 506 exited, wstatus 0x0
+[proc] pid 508 exited, wstatus 0x0
+[proc] pid 509 exited, wstatus 0x0
+[proc] pid 507 exited, wstatus 0x0
+@@ hb 135.20 procs 20
+[proc] pid 511 exited, wstatus 0x0
+[proc] pid 512 exited, wstatus 0x0
+[proc] pid 513 exited, wstatus 0x0
+[proc] pid 514 exited, wstatus 0x0
+[proc] pid 515 exited, wstatus 0x0
+[proc] pid 516 exited, wstatus 0x0
+[proc] pid 517 exited, wstatus 0x0
+[proc] pid 518 exited, wstatus 0x0
+[proc] pid 519 exited, wstatus 0x0
+[proc] pid 520 exited, wstatus 0x0
+[proc] pid 521 exited, wstatus 0x0
+[proc] pid 522 exited, wstatus 0x0
+[proc] pid 523 exited, wstatus 0x0
+[proc] pid 524 exited, wstatus 0x0
+[proc] pid 525 exited, wstatus 0x0
+[proc] pid 526 exited, wstatus 0x0
+[proc] pid 527 exited, wstatus 0x0
+[proc] pid 528 exited, wstatus 0x0
+[proc] pid 529 exited, wstatus 0x0
+[proc] pid 530 exited, wstatus 0x0
+[proc] pid 531 exited, wstatus 0x0
+[proc] pid 532 exited, wstatus 0x0
+[proc] pid 533 exited, wstatus 0x0
+[proc] pid 534 exited, wstatus 0x0
+[proc] pid 535 exited, wstatus 0x0
+[proc] pid 536 exited, wstatus 0x0
+[proc] pid 537 exited, wstatus 0x0
+[proc] pid 538 exited, wstatus 0x0
+[proc] pid 539 exited, wstatus 0x0
+[proc] pid 540 exited, wstatus 0x0
+[proc] pid 541 exited, wstatus 0x0
+[proc] pid 542 exited, wstatus 0x0
+[proc] pid 543 exited, wstatus 0x0
+[proc] pid 544 exited, wstatus 0x0
+[main] 40091 iterations. [HI:3669] 405/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 545 exited, wstatus 0x0
+[proc] pid 546 exited, wstatus 0x0
+[proc] pid 547 exited, wstatus 0x0
+[proc] pid 548 exited, wstatus 0x0
+[proc] pid 549 exited, wstatus 0x0
+[proc] pid 550 exited, wstatus 0x0
+[proc] pid 551 exited, wstatus 0x0
+[proc] pid 510 exited, wstatus 0x0
+[proc] pid 552 exited, wstatus 0x0
+[proc] pid 554 exited, wstatus 0x0
+[proc] pid 555 exited, wstatus 0x0
+[proc] pid 553 exited, wstatus 0x0
+@@ hb 145.24 procs 20
+[proc] pid 557 exited, wstatus 0x0
+[proc] pid 558 exited, wstatus 0x0
+[proc] pid 559 exited, wstatus 0x0
+[proc] pid 560 exited, wstatus 0x0
+[proc] pid 561 exited, wstatus 0x0
+[proc] pid 562 exited, wstatus 0x0
+[proc] pid 563 exited, wstatus 0x0
+[proc] pid 564 exited, wstatus 0x0
+[proc] pid 565 exited, wstatus 0x0
+[proc] pid 566 exited, wstatus 0x0
+[proc] pid 567 exited, wstatus 0x0
+[proc] pid 568 exited, wstatus 0x0
+[proc] pid 569 exited, wstatus 0x0
+[proc] pid 570 exited, wstatus 0x0
+[proc] pid 571 exited, wstatus 0x0
+[proc] pid 572 exited, wstatus 0x0
+[proc] pid 573 exited, wstatus 0x0
+[proc] pid 574 exited, wstatus 0x0
+[proc] pid 575 exited, wstatus 0x0
+[proc] pid 576 exited, wstatus 0x0
+[proc] pid 577 exited, wstatus 0x0
+[proc] pid 578 exited, wstatus 0x0
+[proc] pid 579 exited, wstatus 0x0
+[proc] pid 580 exited, wstatus 0x0
+[proc] pid 581 exited, wstatus 0x0
+[proc] pid 582 exited, wstatus 0x0
+[proc] pid 583 exited, wstatus 0x0
+[proc] pid 584 exited, wstatus 0x0
+[proc] pid 585 exited, wstatus 0x0
+[proc] pid 586 exited, wstatus 0x0
+[proc] pid 556 exited, wstatus 0x0
+[proc] pid 587 exited, wstatus 0x0
+[proc] pid 589 exited, wstatus 0x0
+[proc] pid 590 exited, wstatus 0x0
+[proc] pid 588 exited, wstatus 0x0
+@@ hb 155.29 procs 20
+[proc] pid 592 exited, wstatus 0x0
+[proc] pid 593 exited, wstatus 0x0
+[proc] pid 594 exited, wstatus 0x0
+[proc] pid 595 exited, wstatus 0x0
+[proc] pid 596 exited, wstatus 0x0
+[proc] pid 597 exited, wstatus 0x0
+[proc] pid 598 exited, wstatus 0x0
+[proc] pid 599 exited, wstatus 0x0
+[proc] pid 600 exited, wstatus 0x0
+[proc] pid 601 exited, wstatus 0x0
+[proc] pid 602 exited, wstatus 0x0
+[proc] pid 603 exited, wstatus 0x0
+[proc] pid 604 exited, wstatus 0x0
+[proc] pid 605 exited, wstatus 0x0
+[proc] pid 606 exited, wstatus 0x0
+[proc] pid 607 exited, wstatus 0x0
+[proc] pid 608 exited, wstatus 0x0
+[proc] pid 609 exited, wstatus 0x0
+[proc] pid 610 exited, wstatus 0x0
+[proc] pid 611 exited, wstatus 0x0
+[proc] pid 612 exited, wstatus 0x0
+[proc] pid 613 exited, wstatus 0x0
+[proc] pid 614 exited, wstatus 0x0
+[proc] pid 615 exited, wstatus 0x0
+[proc] pid 616 exited, wstatus 0x0
+[proc] pid 617 exited, wstatus 0x0
+[proc] pid 618 exited, wstatus 0x0
+[proc] pid 619 exited, wstatus 0x0
+[proc] pid 620 exited, wstatus 0x0
+[proc] pid 621 exited, wstatus 0x0
+[proc] pid 622 exited, wstatus 0x0
+[proc] pid 623 exited, wstatus 0x0
+[proc] pid 624 exited, wstatus 0x0
+[proc] pid 625 exited, wstatus 0x0
+[proc] pid 626 exited, wstatus 0x0
+[proc] pid 627 exited, wstatus 0x0
+[proc] pid 628 exited, wstatus 0x0
+[proc] pid 629 exited, wstatus 0x0
+[proc] pid 630 exited, wstatus 0x0
+[proc] pid 631 exited, wstatus 0x0
+[proc] pid 632 exited, wstatus 0x0
+[proc] pid 633 exited, wstatus 0x0
+[proc] pid 634 exited, wstatus 0x0
+[proc] pid 591 exited, wstatus 0x0
+[proc] pid 635 exited, wstatus 0x0
+[proc] pid 637 exited, wstatus 0x0
+[proc] pid 638 exited, wstatus 0x0
+[proc] pid 636 exited, wstatus 0x0
+@@ hb 165.33 procs 20
+[proc] pid 640 exited, wstatus 0x0
+[proc] pid 641 exited, wstatus 0x0
+[proc] pid 642 exited, wstatus 0x0
+[proc] pid 643 exited, wstatus 0x0
+[proc] pid 644 exited, wstatus 0x0
+[proc] pid 645 exited, wstatus 0x0
+[proc] pid 646 exited, wstatus 0x0
+[proc] pid 647 exited, wstatus 0x0
+[proc] pid 648 exited, wstatus 0x0
+[proc] pid 649 exited, wstatus 0x0
+[proc] pid 650 exited, wstatus 0x0
+[proc] pid 651 exited, wstatus 0x0
+[proc] pid 652 exited, wstatus 0x0
+[proc] pid 653 exited, wstatus 0x0
+[proc] pid 654 exited, wstatus 0x0
+[proc] pid 655 exited, wstatus 0x0
+[proc] pid 656 exited, wstatus 0x0
+[proc] pid 657 exited, wstatus 0x0
+[proc] pid 658 exited, wstatus 0x0
+[proc] pid 659 exited, wstatus 0x0
+[proc] pid 660 exited, wstatus 0x0
+[proc] pid 661 exited, wstatus 0x0
+[proc] pid 662 exited, wstatus 0x0
+[proc] pid 663 exited, wstatus 0x0
+[proc] pid 664 exited, wstatus 0x0
+[proc] pid 665 exited, wstatus 0x0
+[proc] pid 666 exited, wstatus 0x0
+[proc] pid 667 exited, wstatus 0x0
+[main] 50093 iterations. [HI:4381] 355/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 668 exited, wstatus 0x0
+[proc] pid 669 exited, wstatus 0x0
+[proc] pid 670 exited, wstatus 0x0
+[proc] pid 671 exited, wstatus 0x0
+[proc] pid 672 exited, wstatus 0x0
+[proc] pid 673 exited, wstatus 0x0
+[proc] pid 674 exited, wstatus 0x0
+[proc] pid 675 exited, wstatus 0x0
+[proc] pid 676 exited, wstatus 0x0
+[proc] pid 677 exited, wstatus 0x0
+[proc] pid 678 exited, wstatus 0x0
+[proc] pid 679 exited, wstatus 0x0
+[proc] pid 680 exited, wstatus 0x0
+[proc] pid 681 exited, wstatus 0x0
+[proc] pid 682 exited, wstatus 0x0
+[proc] pid 683 exited, wstatus 0x0
+[proc] pid 684 exited, wstatus 0x0
+[proc] pid 685 exited, wstatus 0x0
+[proc] pid 639 exited, wstatus 0x0
+[proc] pid 686 exited, wstatus 0x0
+[proc] pid 688 exited, wstatus 0x0
+[proc] pid 689 exited, wstatus 0x0
+[proc] pid 687 exited, wstatus 0x0
+@@ hb 175.37 procs 19
+[proc] pid 691 exited, wstatus 0x0
+[proc] pid 692 exited, wstatus 0x0
+[proc] pid 693 exited, wstatus 0x0
+[proc] pid 694 exited, wstatus 0x0
+[proc] pid 695 exited, wstatus 0x0
+[proc] pid 696 exited, wstatus 0x0
+[proc] pid 697 exited, wstatus 0x0
+[proc] pid 698 exited, wstatus 0x0
+[proc] pid 699 exited, wstatus 0x0
+[proc] pid 700 exited, wstatus 0x0
+[proc] pid 701 exited, wstatus 0x0
+[proc] pid 702 exited, wstatus 0x0
+[proc] pid 703 exited, wstatus 0x0
+[proc] pid 704 exited, wstatus 0x0
+[proc] pid 705 exited, wstatus 0x0
+[proc] pid 706 exited, wstatus 0x0
+[proc] pid 707 exited, wstatus 0x0
+[proc] pid 708 exited, wstatus 0x0
+[proc] pid 709 exited, wstatus 0x0
+[proc] pid 710 exited, wstatus 0x0
+[proc] pid 711 exited, wstatus 0x0
+[proc] pid 712 exited, wstatus 0x0
+[proc] pid 713 exited, wstatus 0x0
+[proc] pid 714 exited, wstatus 0x0
+[proc] pid 715 exited, wstatus 0x0
+[proc] pid 716 exited, wstatus 0x0
+[proc] pid 717 exited, wstatus 0x0
+[proc] pid 718 exited, wstatus 0x0
+[proc] pid 719 exited, wstatus 0x0
+[proc] pid 720 exited, wstatus 0x0
+[proc] pid 721 exited, wstatus 0x0
+[proc] pid 722 exited, wstatus 0x0
+[proc] pid 723 exited, wstatus 0x0
+[proc] pid 724 exited, wstatus 0x0
+[proc] pid 725 exited, wstatus 0x0
+[proc] pid 726 exited, wstatus 0x0
+[proc] pid 727 exited, wstatus 0x0
+[proc] pid 728 exited, wstatus 0x0
+[proc] pid 729 exited, wstatus 0x0
+[proc] pid 730 exited, wstatus 0x0
+[proc] pid 731 exited, wstatus 0x0
+[proc] pid 732 exited, wstatus 0x0
+[proc] pid 733 exited, wstatus 0x0
+[proc] pid 690 exited, wstatus 0x0
+[proc] pid 734 exited, wstatus 0x0
+[proc] pid 736 exited, wstatus 0x0
+[proc] pid 737 exited, wstatus 0x0
+[proc] pid 735 exited, wstatus 0x0
+@@ hb 185.41 procs 20
+[proc] pid 739 exited, wstatus 0x0
+[proc] pid 740 exited, wstatus 0x0
+[proc] pid 738 exited, wstatus 0x0
+[proc] pid 741 exited, wstatus 0x0
+[proc] pid 742 exited, wstatus 0x0
+[proc] pid 744 exited, wstatus 0x0
+[proc] pid 745 exited, wstatus 0x0
+[proc] pid 743 exited, wstatus 0x0
+@@ hb 195.46 procs 20
+[proc] pid 747 exited, wstatus 0x0
+[proc] pid 748 exited, wstatus 0x0
+[proc] pid 749 exited, wstatus 0x0
+[proc] pid 750 exited, wstatus 0x0
+[proc] pid 751 exited, wstatus 0x0
+[proc] pid 752 exited, wstatus 0x0
+[proc] pid 753 exited, wstatus 0x0
+[proc] pid 754 exited, wstatus 0x0
+[proc] pid 755 exited, wstatus 0x0
+[proc] pid 756 exited, wstatus 0x0
+[proc] pid 757 exited, wstatus 0x0
+[proc] pid 758 exited, wstatus 0x0
+[proc] pid 759 exited, wstatus 0x0
+[proc] pid 760 exited, wstatus 0x0
+[proc] pid 761 exited, wstatus 0x0
+[proc] pid 762 exited, wstatus 0x0
+[proc] pid 763 exited, wstatus 0x0
+[proc] pid 764 exited, wstatus 0x0
+[proc] pid 765 exited, wstatus 0x0
+[proc] pid 766 exited, wstatus 0x0
+[proc] pid 767 exited, wstatus 0x0
+[proc] pid 768 exited, wstatus 0x0
+[proc] pid 769 exited, wstatus 0x0
+[proc] pid 770 exited, wstatus 0x0
+[proc] pid 771 exited, wstatus 0x0
+[proc] pid 772 exited, wstatus 0x0
+[proc] pid 773 exited, wstatus 0x0
+[proc] pid 774 exited, wstatus 0x0
+[proc] pid 775 exited, wstatus 0x0
+[proc] pid 776 exited, wstatus 0x0
+[proc] pid 777 exited, wstatus 0x0
+[proc] pid 778 exited, wstatus 0x0
+[proc] pid 779 exited, wstatus 0x0
+[proc] pid 780 exited, wstatus 0x0
+[proc] pid 781 exited, wstatus 0x0
+[proc] pid 782 exited, wstatus 0x0
+[proc] pid 783 exited, wstatus 0x0
+[proc] pid 784 exited, wstatus 0x0
+[proc] pid 785 exited, wstatus 0x0
+[proc] pid 786 exited, wstatus 0x0
+[proc] pid 787 exited, wstatus 0x0
+[proc] pid 788 exited, wstatus 0x0
+[proc] pid 789 exited, wstatus 0x0
+[proc] pid 790 exited, wstatus 0x0
+[proc] pid 791 exited, wstatus 0x0
+[proc] pid 792 exited, wstatus 0x0
+[proc] pid 793 exited, wstatus 0x0
+[proc] pid 794 exited, wstatus 0x0
+[proc] pid 795 exited, wstatus 0x0
+[proc] pid 796 exited, wstatus 0x0
+[proc] pid 797 exited, wstatus 0x0
+[proc] pid 798 exited, wstatus 0x0
+[proc] pid 799 exited, wstatus 0x0
+[proc] pid 800 exited, wstatus 0x0
+[proc] pid 746 exited, wstatus 0x0
+[proc] pid 801 exited, wstatus 0x0
+[proc] pid 803 exited, wstatus 0x0
+[proc] pid 804 exited, wstatus 0x0
+[proc] pid 802 exited, wstatus 0x0
+@@ hb 205.53 procs 20
+[proc] pid 806 exited, wstatus 0x0
+[proc] pid 807 exited, wstatus 0x0
+[proc] pid 808 exited, wstatus 0x0
+[proc] pid 809 exited, wstatus 0x0
+[proc] pid 810 exited, wstatus 0x0
+[proc] pid 811 exited, wstatus 0x0
+[proc] pid 812 exited, wstatus 0x0
+[main] 60106 iterations. [HI:5305] 270/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 813 exited, wstatus 0x0
+[proc] pid 814 exited, wstatus 0x0
+[proc] pid 815 exited, wstatus 0x0
+[proc] pid 816 exited, wstatus 0x0
+[proc] pid 817 exited, wstatus 0x0
+[proc] pid 818 exited, wstatus 0x0
+[proc] pid 819 exited, wstatus 0x0
+[proc] pid 820 exited, wstatus 0x0
+[proc] pid 821 exited, wstatus 0x0
+[proc] pid 822 exited, wstatus 0x0
+[proc] pid 823 exited, wstatus 0x0
+[proc] pid 824 exited, wstatus 0x0
+[proc] pid 825 exited, wstatus 0x0
+[proc] pid 826 exited, wstatus 0x0
+[proc] pid 827 exited, wstatus 0x0
+[proc] pid 828 exited, wstatus 0x0
+[proc] pid 829 exited, wstatus 0x0
+[proc] pid 830 exited, wstatus 0x0
+[proc] pid 831 exited, wstatus 0x0
+[proc] pid 832 exited, wstatus 0x0
+[proc] pid 833 exited, wstatus 0x0
+[proc] pid 834 exited, wstatus 0x0
+[proc] pid 835 exited, wstatus 0x0
+[proc] pid 836 exited, wstatus 0x0
+[proc] pid 837 exited, wstatus 0x0
+[proc] pid 838 exited, wstatus 0x0
+[proc] pid 805 exited, wstatus 0x0
+[proc] pid 839 exited, wstatus 0x0
+[proc] pid 841 exited, wstatus 0x0
+[proc] pid 842 exited, wstatus 0x0
+[proc] pid 840 exited, wstatus 0x0
+@@ hb 215.56 procs 19
+[proc] pid 844 exited, wstatus 0x0
+[proc] pid 845 exited, wstatus 0x0
+[proc] pid 846 exited, wstatus 0x0
+[proc] pid 847 exited, wstatus 0x0
+[proc] pid 848 exited, wstatus 0x0
+[proc] pid 849 exited, wstatus 0x0
+[proc] pid 850 exited, wstatus 0x0
+[proc] pid 851 exited, wstatus 0x0
+[proc] pid 852 exited, wstatus 0x0
+[proc] pid 853 exited, wstatus 0x0
+[proc] pid 854 exited, wstatus 0x0
+[proc] pid 855 exited, wstatus 0x0
+[proc] pid 856 exited, wstatus 0x0
+[proc] pid 857 exited, wstatus 0x0
+[proc] pid 858 exited, wstatus 0x0
+[proc] pid 859 exited, wstatus 0x0
+[proc] pid 860 exited, wstatus 0x0
+[proc] pid 861 exited, wstatus 0x0
+[proc] pid 862 exited, wstatus 0x0
+[proc] pid 863 exited, wstatus 0x0
+[proc] pid 864 exited, wstatus 0x0
+[proc] pid 865 exited, wstatus 0x0
+[proc] pid 866 exited, wstatus 0x0
+[proc] pid 867 exited, wstatus 0x0
+[proc] pid 868 exited, wstatus 0x0
+[proc] pid 869 exited, wstatus 0x0
+[proc] pid 870 exited, wstatus 0x0
+[proc] pid 871 exited, wstatus 0x0
+[proc] pid 872 exited, wstatus 0x0
+[proc] pid 873 exited, wstatus 0x0
+[proc] pid 874 exited, wstatus 0x0
+[proc] pid 875 exited, wstatus 0x0
+[proc] pid 876 exited, wstatus 0x0
+[proc] pid 877 exited, wstatus 0x0
+[proc] pid 878 exited, wstatus 0x0
+[proc] pid 879 exited, wstatus 0x0
+[proc] pid 880 exited, wstatus 0x0
+[proc] pid 881 exited, wstatus 0x0
+[proc] pid 882 exited, wstatus 0x0
+[proc] pid 883 exited, wstatus 0x0
+[proc] pid 843 exited, wstatus 0x0
+[proc] pid 884 exited, wstatus 0x0
+[proc] pid 886 exited, wstatus 0x0
+[proc] pid 887 exited, wstatus 0x0
+[proc] pid 885 exited, wstatus 0x0
+@@ hb 225.60 procs 20
+[proc] pid 889 exited, wstatus 0x0
+[proc] pid 890 exited, wstatus 0x0
+[proc] pid 891 exited, wstatus 0x0
+[proc] pid 892 exited, wstatus 0x0
+[proc] pid 893 exited, wstatus 0x0
+[proc] pid 894 exited, wstatus 0x0
+[proc] pid 895 exited, wstatus 0x0
+[proc] pid 896 exited, wstatus 0x0
+[proc] pid 897 exited, wstatus 0x0
+[proc] pid 898 exited, wstatus 0x0
+[proc] pid 899 exited, wstatus 0x0
+[proc] pid 900 exited, wstatus 0x0
+[proc] pid 901 exited, wstatus 0x0
+[proc] pid 902 exited, wstatus 0x0
+[proc] pid 903 exited, wstatus 0x0
+[proc] pid 904 exited, wstatus 0x0
+[proc] pid 905 exited, wstatus 0x0
+[proc] pid 906 exited, wstatus 0x0
+[proc] pid 907 exited, wstatus 0x0
+[proc] pid 908 exited, wstatus 0x0
+[proc] pid 909 exited, wstatus 0x0
+[proc] pid 910 exited, wstatus 0x0
+[proc] pid 911 exited, wstatus 0x0
+[proc] pid 912 exited, wstatus 0x0
+[proc] pid 913 exited, wstatus 0x0
+[proc] pid 914 exited, wstatus 0x0
+[proc] pid 915 exited, wstatus 0x0
+[proc] pid 916 exited, wstatus 0x0
+[proc] pid 917 exited, wstatus 0x0
+[proc] pid 918 exited, wstatus 0x0
+[main] 70132 iterations. [HI:6134] 363/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 919 exited, wstatus 0x0
+[proc] pid 888 exited, wstatus 0x0
+[proc] pid 920 exited, wstatus 0x0
+[proc] pid 922 exited, wstatus 0x0
+[proc] pid 923 exited, wstatus 0x0
+[proc] pid 921 exited, wstatus 0x0
+@@ hb 235.64 procs 20
+[proc] pid 925 exited, wstatus 0x0
+[proc] pid 926 exited, wstatus 0x0
+[proc] pid 927 exited, wstatus 0x0
+[proc] pid 928 exited, wstatus 0x0
+[proc] pid 929 exited, wstatus 0x0
+[proc] pid 930 exited, wstatus 0x0
+[proc] pid 931 exited, wstatus 0x0
+[proc] pid 932 exited, wstatus 0x0
+[proc] pid 933 exited, wstatus 0x0
+[proc] pid 934 exited, wstatus 0x0
+[proc] pid 935 exited, wstatus 0x0
+[proc] pid 936 exited, wstatus 0x0
+[proc] pid 937 exited, wstatus 0x0
+[proc] pid 938 exited, wstatus 0x0
+[proc] pid 939 exited, wstatus 0x0
+[proc] pid 940 exited, wstatus 0x0
+[proc] pid 941 exited, wstatus 0x0
+[proc] pid 942 exited, wstatus 0x0
+[proc] pid 943 exited, wstatus 0x0
+[proc] pid 944 exited, wstatus 0x0
+[proc] pid 945 exited, wstatus 0x0
+[proc] pid 946 exited, wstatus 0x0
+[proc] pid 947 exited, wstatus 0x0
+[proc] pid 948 exited, wstatus 0x0
+[proc] pid 949 exited, wstatus 0x0
+[proc] pid 950 exited, wstatus 0x0
+[proc] pid 951 exited, wstatus 0x0
+[proc] pid 952 exited, wstatus 0x0
+[proc] pid 953 exited, wstatus 0x0
+[proc] pid 954 exited, wstatus 0x0
+[proc] pid 955 exited, wstatus 0x0
+[proc] pid 956 exited, wstatus 0x0
+[proc] pid 957 exited, wstatus 0x0
+[proc] pid 958 exited, wstatus 0x0
+[proc] pid 959 exited, wstatus 0x0
+[proc] pid 924 exited, wstatus 0x0
+[proc] pid 960 exited, wstatus 0x0
+[proc] pid 962 exited, wstatus 0x0
+[proc] pid 963 exited, wstatus 0x0
+[proc] pid 961 exited, wstatus 0x0
+@@ hb 245.68 procs 20
+[proc] pid 965 exited, wstatus 0x0
+[proc] pid 966 exited, wstatus 0x0
+[proc] pid 967 exited, wstatus 0x0
+[proc] pid 968 exited, wstatus 0x0
+[proc] pid 969 exited, wstatus 0x0
+[proc] pid 970 exited, wstatus 0x0
+[proc] pid 971 exited, wstatus 0x0
+[proc] pid 972 exited, wstatus 0x0
+[proc] pid 973 exited, wstatus 0x0
+[proc] pid 974 exited, wstatus 0x0
+[proc] pid 975 exited, wstatus 0x0
+[proc] pid 976 exited, wstatus 0x0
+[proc] pid 977 exited, wstatus 0x0
+[proc] pid 978 exited, wstatus 0x0
+[proc] pid 979 exited, wstatus 0x0
+[proc] pid 980 exited, wstatus 0x0
+[proc] pid 981 exited, wstatus 0x0
+[proc] pid 982 exited, wstatus 0x0
+[proc] pid 983 exited, wstatus 0x0
+[proc] pid 984 exited, wstatus 0x0
+[proc] pid 985 exited, wstatus 0x0
+[proc] pid 986 exited, wstatus 0x0
+[proc] pid 987 exited, wstatus 0x0
+[proc] pid 988 exited, wstatus 0x0
+[proc] pid 989 exited, wstatus 0x0
+[proc] pid 990 exited, wstatus 0x0
+[proc] pid 964 exited, wstatus 0x0
+[proc] pid 991 exited, wstatus 0x0
+[proc] pid 993 exited, wstatus 0x0
+[proc] pid 994 exited, wstatus 0x0
+[proc] pid 992 exited, wstatus 0x0
+@@ hb 255.84 procs 20
+[proc] pid 996 exited, wstatus 0x0
+[proc] pid 997 exited, wstatus 0x0
+[proc] pid 998 exited, wstatus 0x0
+[proc] pid 999 exited, wstatus 0x0
+[proc] pid 1000 exited, wstatus 0x0
+[proc] pid 1001 exited, wstatus 0x0
+[proc] pid 1002 exited, wstatus 0x0
+[proc] pid 1003 exited, wstatus 0x0
+[proc] pid 1004 exited, wstatus 0x0
+[proc] pid 1005 exited, wstatus 0x0
+[proc] pid 1006 exited, wstatus 0x0
+[proc] pid 1007 exited, wstatus 0x0
+[proc] pid 1008 exited, wstatus 0x0
+[proc] pid 1009 exited, wstatus 0x0
+[proc] pid 1010 exited, wstatus 0x0
+[proc] pid 1011 exited, wstatus 0x0
+[proc] pid 1012 exited, wstatus 0x0
+[proc] pid 1013 exited, wstatus 0x0
+[proc] pid 1014 exited, wstatus 0x0
+[proc] pid 1015 exited, wstatus 0x0
+[proc] pid 1016 exited, wstatus 0x0
+[proc] pid 1017 exited, wstatus 0x0
+[proc] pid 1018 exited, wstatus 0x0
+[proc] pid 1019 exited, wstatus 0x0
+[proc] pid 1020 exited, wstatus 0x0
+[proc] pid 1021 exited, wstatus 0x0
+[proc] pid 1022 exited, wstatus 0x0
+[proc] pid 1023 exited, wstatus 0x0
+[proc] pid 1024 exited, wstatus 0x0
+[proc] pid 1025 exited, wstatus 0x0
+[proc] pid 1026 exited, wstatus 0x0
+[proc] pid 1027 exited, wstatus 0x0
+[main] 80151 iterations. [HI:6936] 364/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 1028 exited, wstatus 0x0
+[proc] pid 1029 exited, wstatus 0x0
+[proc] pid 1030 exited, wstatus 0x0
+[proc] pid 1031 exited, wstatus 0x0
+[proc] pid 1032 exited, wstatus 0x0
+[proc] pid 1033 exited, wstatus 0x0
+[proc] pid 1034 exited, wstatus 0x0
+[proc] pid 1035 exited, wstatus 0x0
+[proc] pid 1036 exited, wstatus 0x0
+[proc] pid 1037 exited, wstatus 0x0
+[proc] pid 1038 exited, wstatus 0x0
+[proc] pid 1039 exited, wstatus 0x0
+[proc] pid 995 exited, wstatus 0x0
+[proc] pid 1040 exited, wstatus 0x0
+[proc] pid 1042 exited, wstatus 0x0
+[proc] pid 1043 exited, wstatus 0x0
+[proc] pid 1041 exited, wstatus 0x0
+@@ hb 265.88 procs 20
+[proc] pid 1045 exited, wstatus 0x0
+[proc] pid 1046 exited, wstatus 0x0
+[proc] pid 1047 exited, wstatus 0x0
+[proc] pid 1048 exited, wstatus 0x0
+[proc] pid 1049 exited, wstatus 0x0
+[proc] pid 1050 exited, wstatus 0x0
+[proc] pid 1051 exited, wstatus 0x0
+[proc] pid 1052 exited, wstatus 0x0
+[proc] pid 1053 exited, wstatus 0x0
+[proc] pid 1054 exited, wstatus 0x0
+[proc] pid 1055 exited, wstatus 0x0
+[proc] pid 1056 exited, wstatus 0x0
+[proc] pid 1057 exited, wstatus 0x0
+[proc] pid 1058 exited, wstatus 0x0
+[proc] pid 1059 exited, wstatus 0x0
+[proc] pid 1060 exited, wstatus 0x0
+[proc] pid 1061 exited, wstatus 0x0
+[proc] pid 1062 exited, wstatus 0x0
+[proc] pid 1063 exited, wstatus 0x0
+[proc] pid 1064 exited, wstatus 0x0
+[proc] pid 1065 exited, wstatus 0x0
+[proc] pid 1066 exited, wstatus 0x0
+[proc] pid 1067 exited, wstatus 0x0
+[proc] pid 1068 exited, wstatus 0x0
+[proc] pid 1069 exited, wstatus 0x0
+[proc] pid 1070 exited, wstatus 0x0
+[proc] pid 1071 exited, wstatus 0x0
+[proc] pid 1072 exited, wstatus 0x0
+[proc] pid 1073 exited, wstatus 0x0
+[proc] pid 1074 exited, wstatus 0x0
+[proc] pid 1075 exited, wstatus 0x0
+[proc] pid 1076 exited, wstatus 0x0
+[proc] pid 1077 exited, wstatus 0x0
+[proc] pid 1078 exited, wstatus 0x0
+[proc] pid 1079 exited, wstatus 0x0
+[proc] pid 1080 exited, wstatus 0x0
+[proc] pid 1044 exited, wstatus 0x0
+[proc] pid 1081 exited, wstatus 0x0
+[proc] pid 1083 exited, wstatus 0x0
+[proc] pid 1084 exited, wstatus 0x0
+[proc] pid 1082 exited, wstatus 0x0
+@@ hb 275.92 procs 20
+[proc] pid 1086 exited, wstatus 0x0
+[proc] pid 1087 exited, wstatus 0x0
+[proc] pid 1088 exited, wstatus 0x0
+[proc] pid 1089 exited, wstatus 0x0
+[proc] pid 1090 exited, wstatus 0x0
+[proc] pid 1091 exited, wstatus 0x0
+[proc] pid 1092 exited, wstatus 0x0
+[proc] pid 1093 exited, wstatus 0x0
+[proc] pid 1094 exited, wstatus 0x0
+[proc] pid 1095 exited, wstatus 0x0
+[proc] pid 1096 exited, wstatus 0x0
+[proc] pid 1097 exited, wstatus 0x0
+[proc] pid 1098 exited, wstatus 0x0
+[proc] pid 1099 exited, wstatus 0x0
+[proc] pid 1100 exited, wstatus 0x0
+[proc] pid 1101 exited, wstatus 0x0
+[proc] pid 1102 exited, wstatus 0x0
+[proc] pid 1103 exited, wstatus 0x0
+[proc] pid 1104 exited, wstatus 0x0
+[proc] pid 1105 exited, wstatus 0x0
+[proc] pid 1106 exited, wstatus 0x0
+[proc] pid 1107 exited, wstatus 0x0
+[proc] pid 1108 exited, wstatus 0x0
+[proc] pid 1109 exited, wstatus 0x0
+[proc] pid 1110 exited, wstatus 0x0
+[proc] pid 1111 exited, wstatus 0x0
+[proc] pid 1112 exited, wstatus 0x0
+[proc] pid 1113 exited, wstatus 0x0
+[proc] pid 1114 exited, wstatus 0x0
+[proc] pid 1115 exited, wstatus 0x0
+[proc] pid 1116 exited, wstatus 0x0
+[proc] pid 1117 exited, wstatus 0x0
+[proc] pid 1118 exited, wstatus 0x0
+[proc] pid 1119 exited, wstatus 0x0
+[proc] pid 1120 exited, wstatus 0x0
+[proc] pid 1121 exited, wstatus 0x0
+[proc] pid 1085 exited, wstatus 0x0
+[proc] pid 1122 exited, wstatus 0x0
+[proc] pid 1124 exited, wstatus 0x0
+[proc] pid 1125 exited, wstatus 0x0
+[proc] pid 1123 exited, wstatus 0x0
+@@ hb 285.96 procs 20
+[proc] pid 1127 exited, wstatus 0x0
+[proc] pid 1128 exited, wstatus 0x0
+[proc] pid 1129 exited, wstatus 0x0
+[proc] pid 1130 exited, wstatus 0x0
+[proc] pid 1131 exited, wstatus 0x0
+[proc] pid 1132 exited, wstatus 0x0
+[proc] pid 1133 exited, wstatus 0x0
+[proc] pid 1134 exited, wstatus 0x0
+[proc] pid 1135 exited, wstatus 0x0
+[proc] pid 1136 exited, wstatus 0x0
+[proc] pid 1137 exited, wstatus 0x0
+[proc] pid 1138 exited, wstatus 0x0
+[proc] pid 1139 exited, wstatus 0x0
+[proc] pid 1140 exited, wstatus 0x0
+[proc] pid 1141 exited, wstatus 0x0
+[proc] pid 1142 exited, wstatus 0x0
+[proc] pid 1143 exited, wstatus 0x0
+[proc] pid 1144 exited, wstatus 0x0
+[proc] pid 1145 exited, wstatus 0x0
+[proc] pid 1146 exited, wstatus 0x0
+[proc] pid 1147 exited, wstatus 0x0
+[proc] pid 1148 exited, wstatus 0x0
+[proc] pid 1149 exited, wstatus 0x0
+[proc] pid 1150 exited, wstatus 0x0
+[proc] pid 1151 exited, wstatus 0x0
+[proc] pid 1152 exited, wstatus 0x0
+[main] 90165 iterations. [HI:7878] 354/sec
+[main] bandit: 4/4 children, 0 edges
+[proc] pid 1153 exited, wstatus 0x0
+[proc] pid 1154 exited, wstatus 0x0
+[proc] pid 1155 exited, wstatus 0x0
+[proc] pid 1156 exited, wstatus 0x0
+[proc] pid 1157 exited, wstatus 0x0
+[proc] pid 1158 exited, wstatus 0x0
+[proc] pid 1159 exited, wstatus 0x0
+[proc] pid 1160 exited, wstatus 0x0
+[proc] pid 1161 exited, wstatus 0x0
+[proc] pid 1162 exited, wstatus 0x0
+[proc] pid 1163 exited, wstatus 0x0
+[proc] pid 1164 exited, wstatus 0x0
+[proc] pid 1165 exited, wstatus 0x0
+[proc] pid 1166 exited, wstatus 0x0
+[proc] pid 1167 exited, wstatus 0x0
+[proc] pid 1168 exited, wstatus 0x0
+[proc] pid 1169 exited, wstatus 0x0
+[proc] pid 1170 exited, wstatus 0x0
+[proc] pid 1171 exited, wstatus 0x0
+[proc] pid 1172 exited, wstatus 0x0
+[proc] pid 1173 exited, wstatus 0x0
+[proc] pid 1174 exited, wstatus 0x0
+[proc] pid 1175 exited, wstatus 0x0
+[proc] pid 1176 exited, wstatus 0x0
+[proc] pid 1177 exited, wstatus 0x0
+[proc] pid 1178 exited, wstatus 0x0
+[proc] pid 1179 exited, wstatus 0x0
+[proc] pid 1180 exited, wstatus 0x0
+[proc] pid 1126 exited, wstatus 0x0
+[proc] pid 1181 exited, wstatus 0x0
+[proc] pid 1183 exited, wstatus 0x0
+[proc] pid 1184 exited, wstatus 0x0
+[proc] pid 1182 exited, wstatus 0x0
+@@ hb 296.00 procs 20
+[proc] pid 1186 exited, wstatus 0x0
+[proc] pid 1187 exited, wstatus 0x0
+[proc] pid 1188 exited, wstatus 0x0
+[proc] pid 1189 exited, wstatus 0x0
+[proc] pid 1190 exited, wstatus 0x0
+[proc] pid 1191 exited, wstatus 0x0
+[proc] pid 1192 exited, wstatus 0x0
+[proc] pid 1193 exited, wstatus 0x0
+[proc] pid 1194 exited, wstatus 0x0
+[proc] pid 1195 exited, wstatus 0x0
+[proc] pid 1196 exited, wstatus 0x0
+[proc] pid 1197 exited, wstatus 0x0
+[proc] pid 1198 exited, wstatus 0x0
+[proc] pid 1199 exited, wstatus 0x0
+[proc] pid 1200 exited, wstatus 0x0
+[proc] pid 1201 exited, wstatus 0x0
+[proc] pid 1202 exited, wstatus 0x0
+[proc] pid 1203 exited, wstatus 0x0
+[proc] pid 1204 exited, wstatus 0x0
+[proc] pid 1205 exited, wstatus 0x0
+[proc] pid 1206 exited, wstatus 0x0
+[proc] pid 1207 exited, wstatus 0x0
+[proc] pid 1208 exited, wstatus 0x0
+[proc] pid 1209 exited, wstatus 0x0
+[proc] pid 1210 exited, wstatus 0x0
+[proc] pid 1211 exited, wstatus 0x0
+[proc] pid 1212 exited, wstatus 0x0
+[proc] pid 1213 exited, wstatus 0x0
+[proc] pid 20 exited, wstatus 0x0
+@@ runtime-up
+[main] exit_reason=18, but 4 children still running.
+[proc] pid 30 exited, wstatus 0x9
+[proc] pid 34 exited, wstatus 0x9
+[proc] pid 32 exited, wstatus 0x9
+[proc] pid 29 exited, wstatus 0x9
+[main] Bailing main loop because user requested exit..
+[main] main: exit summary configured_limit:syscalls_todo=1000000 internal_exit_reason:user requested exit.(18)
+[main] D-state diag summary: verbose printed=0 omitted=0 sigs=0
+[main] Ran 94729 syscalls. Successes: 38290  Failures: 53022
+[proc] pid 21 exited, wstatus 0x0
+[proc] pid 18 exited, wstatus 0x0
+@@ trinity-exit 0
+-bash: /dev/null: Is a directory
+[proc] pid 1185 exited, wstatus 0x0
+[proc] pid 1216 exited, wstatus 0x0
+[proc] pid 1218 exited, wstatus 0x0
+[proc] pid 1219 exited, wstatus 0x0
+[proc] pid 1217 exited, wstatus 0x0
+@@ hb 306.04 procs 15
+[proc] pid 1215 exited, wstatus 0x0
+[proc] pid 1221 exited, wstatus 0x100
+-bash: /dev/null: Is a directory
+[proc] pid 1222 exited, wstatus 0x100
+[proc] pid 1223 exited, wstatus 0x0
+[proc] pid 1225 exited, wstatus 0x0
+[proc] pid 1226 exited, wstatus 0x0
+[proc] pid 1224 exited, wstatus 0x0
+@@ procs 15
+[proc] pid 1228 exited, wstatus 0x0
+[proc] pid 1229 exited, wstatus 0x0
+[proc] pid 1230 exited, wstatus 0x0
+[proc] pid 1227 exited, wstatus 0x0
+@@ mem-after MemFree: 2001648 kB Cached: 5964 kB HeapTotal: 34816 kB HeapFree: 5716 kB 
+[proc] pid 11 killed by signal 15
+[proc] pid 11 exited, wstatus 0xf
+@@ done
+[shutdown] syncing and unmounting filesystems
+[shutdown] powering off
+[shutdown] ACPI S5: SLP_TYPa 0 SLP_TYPb 0

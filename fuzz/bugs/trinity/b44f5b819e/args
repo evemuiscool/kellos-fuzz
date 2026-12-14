@@ -1,0 +1,1 @@
+--dangerous --clowntown --hermetic --no-cgroup --no-startup-isolation -s 1005 -N 1000000 -C 4 -x reboot,kexec_load,kexec_file_load,init_module,finit_module,delete_module,swapoff,swapon,umount,oldumount,pivot_root,chroot,fchroot -g vm

@@ -1,0 +1,590 @@
+[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01H[2J[01;01H[=3h[2J[01;01HBdsDxe: loading Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+BdsDxe: starting Boot0001 "UEFI QEMU HARDDISK QM00001 " from PciRoot(0x0)/Pci(0x1F,0x2)/Sata(0x0,0xFFFF,0x0)
+[fbcon] 1280x800 Bgr, 4 B/pixel, stride 1280: 160x50 cells (font 8x16 x1)
+[mem] PML4[256] 0xffff800000000000 -> 0x1e2000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[257] 0xffff808000000000 -> 0x3e3000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[288] 0xffff900000000000 -> 0x7f7ff000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[320] 0xffffa00000000000 -> 0x7f4ec000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[384] 0xffffc00000000000 -> 0x7e93e000 PageTableFlags(PRESENT | WRITABLE)
+[mem] PML4[448] 0xffffe00000000000 -> 0x5e5000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[449] 0xffffe08000000000 -> 0x1de000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[mem] PML4[511] 0xffffff8000000000 -> 0x102000 PageTableFlags(PRESENT | WRITABLE | ACCESSED)
+[fbcon] framebuffer 0x80000000 (+0x3e8000) remapped write-combining at 0xffffc00000001000
+[mtrr] enabled, default type WB, 2 variable range(s) in use
+[mtrr]   0x0080000000..0x0100000000 UC
+[mtrr]   0xc000000000..0xe000000000 UC
+[acpi] ACPI rev 2 oem BOCHS at 0x7f77e014, XSDT 0x7f77d0e8, tables: FACP APIC HPET MCFG WAET BGRT; MADT: 4 cpu, 1 ioapic, 5 iso, 1 nmi, lapic 0xfee00000; MCFG 0xe0000000 buses 0-255; HPET 0xfed00000; FADT rev 3 boot_arch 0x2 (8042 yes, VGA yes, CMOS yes), PM timer 0x608/24
+[timer] clock event: LAPIC one-shot
+[apic] LAPIC id 0 v0x14 at 0xfee00000, timer 62496 kHz (count 624974), I/O APIC id 0 GSIs 0-23
+[pci] ECAM at 0xe0000000, buses 0-255 (4 KiB config space)
+[ps2] controller and keyboard ok; keyboard IRQ 1 -> vector 0x30
+[ps2] mouse on the aux port (ImPS/2 wheel); IRQ 12 -> vector 0x31
+[serial] COM1 115200 baud, IRQ 4 -> vector 0x32, buffered
+[iommu] no IVRS table (no AMD IOMMU, or it is disabled in the firmware)
+[input] event0: AT Translated Set 2 keyboard
+[input] event1: ImPS/2 Generic Wheel Mouse
+[hw] skipped xhci: no USB 3 (xHCI) controller
+[ramdisk] none loaded
+[ahci] 8086:2922 AHCI 1.0, 6 ports (PI 0x3f), 32 slots, 64-bit true
+[ahci] MSI vector 51
+[block] ahci0p0: 25 MiB "QEMU HARDDISK"
+[block] ahci0p0-part1: 25 MiB gpt "boot" (EFI system)
+[block] ahci0p1: 1139 MiB "QEMU HARDDISK"
+[ahci] port 2: not an ATA disk (signature 0xeb140101)
+[ahci] controller 0 (8086:2922): 2 disk(s)
+[nvme] no NVMe controller
+[hw] skipped ata: no legacy IDE controller/disk at 0x1F0
+[net] lo up
+[net] eth0: e1000 52:54:00:12:34:56, INTx line 11
+[net] eth0 up
+[dhcp] offer 10.0.2.15 from 10.0.2.2
+[ipv6] 2: SLAAC address fec0::5054:ff:fe12:3456/64 from fe80::2
+[ipv6] 2: default router fe80::2
+[dhcp] bound 10.0.2.15/24 gateway 10.0.2.2 dns 10.0.2.3 lease 86400 s (server 10.0.2.2)
+[smp] cpu 1 up (APIC ID 1)
+[smp] cpu 2 up (APIC ID 2)
+[smp] cpu 3 up (APIC ID 3)
+[smp] 4 CPUs online (3 started, APIC IDs [0, 1, 2, 3])
+[serial] kernel up
+[proc] spawned pid 8 (/bin/bash)
+Welcome to rust-os! Programs live in /bin (try: ls /bin).
+The shell is GNU bash (BusyBox ash is /bin/sh). Python: python3. /disk: ext2 (see /proc/mounts).
+[proc] pid 9 exited, wstatus 0x0
+[proc] pid 10 exited, wstatus 0x0
+@@ seed 372960031
+[proc] pid 14 exited, wstatus 0x0
+[proc] pid 15 exited, wstatus 0x0
+[proc] pid 16 exited, wstatus 0x0
+[proc] pid 17 exited, wstatus 0x0
+[proc] pid 13 exited, wstatus 0x0
+@@ mem-before MemFree: 2025180 kB Cached: 1192 kB HeapTotal: 16384 kB HeapFree: 14401 kB 
+[proc] pid 18 exited, wstatus 0x0
+@@ trinity-start
+[main] Marking syscall reboot (64bit:169 32bit:88) as to be disabled.
+[main] Marking syscall kexec_load (64bit:246 32bit:283) as to be disabled.
+[main] Marking 64-bit syscall kexec_file_load (320) as to be disabled.
+[main] Marking syscall init_module (64bit:175 32bit:128) as to be disabled.
+[main] Marking syscall finit_module (64bit:313 32bit:350) as to be disabled.
+[main] Marking syscall delete_module (64bit:176 32bit:129) as to be disabled.
+[main] Marking syscall swapoff (64bit:168 32bit:115) as to be disabled.
+[main] Marking syscall swapon (64bit:167 32bit:87) as to be disabled.
+[main] Marking syscall umount (64bit:166 32bit:52) as to be disabled.
+[main] Marking 32-bit syscall oldumount (22) as to be disabled.
+[main] Marking syscall pivot_root (64bit:155 32bit:217) as to be disabled.
+[main] Marking syscall chroot (64bit:161 32bit:61) as to be disabled.
+[main] Marking syscall fchroot (64bit:472 32bit:472) as to be disabled.
+[load-bases] trinity: 0x0
+Trinity 2026.05  Dave Jones <davej@codemonkey.org.uk>
+[main] build_hash=25841125eb56
+[main] picker_mode=bandit-ucb1 slot partition: alt_op=2 explorer=0 bandit=2 (of 4)
+[main] rlimit: MEMLOCK=unlimited
+[main] rlimit: NOFILE=1024
+[main] rlimit: NPROC=160
+[main] rlimit: AS=8589934592
+image-segments: only 1 writable PT_LOAD segment registered (expected >=2: main exe data + libc data); trinity's static state may not be protected from fuzzed mmap/munmap/mprotect
+[main] Using user passed random seed: 372960031.
+[main] type-graph: allocated 2048 publish slots, 4096 edge slots (213056 B)
+[main] struct catalog: registered sched_attr (10 fields, 56 bytes)
+[main] struct catalog: registered clone_args (11 fields, 88 bytes)
+[main] struct catalog: registered rlimit (2 fields, 16 bytes)
+[main] struct catalog: registered epoll_event (1 fields, 12 bytes)
+[main] struct catalog: registered perf_event_attr (30 fields, 176 bytes)
+[main] struct catalog: registered bpf_attr (0 fields, 152 bytes)
+[main] struct catalog: registered mount_attr (4 fields, 32 bytes)
+[main] struct catalog: registered utimbuf (2 fields, 16 bytes)
+[main] struct catalog: registered flock (5 fields, 32 bytes)
+[main] struct catalog: registered timeval (2 fields, 16 bytes)
+[main] struct catalog: registered f_owner_ex (2 fields, 8 bytes)
+[main] struct catalog: registered linger (2 fields, 8 bytes)
+[main] struct catalog: registered ip_mreqn (3 fields, 12 bytes)
+[main] struct catalog: registered ipv6_mreq (2 fields, 20 bytes)
+[main] struct catalog: registered packet_mreq (4 fields, 16 bytes)
+[main] struct catalog: registered group_req_ip (2 fields, 136 bytes)
+[main] struct catalog: registered group_req_ipv6 (2 fields, 136 bytes)
+[main] struct catalog: registered sctp_initmsg (4 fields, 8 bytes)
+[main] struct catalog: registered sctp_rtoinfo (4 fields, 16 bytes)
+[main] struct catalog: registered sctp_assocparams (6 fields, 20 bytes)
+[main] struct catalog: registered sctp_setadaptation (1 fields, 4 bytes)
+[main] struct catalog: registered sctp_assoc_value (2 fields, 8 bytes)
+[main] struct catalog: registered sctp_sndinfo (5 fields, 16 bytes)
+[main] struct catalog: registered sctp_sndrcvinfo (9 fields, 32 bytes)
+[main] struct catalog: registered sctp_event_subscribe (14 fields, 14 bytes)
+[main] struct catalog: registered sctp_authchunk (1 fields, 1 bytes)
+[main] struct catalog: registered sctp_sack_info (3 fields, 12 bytes)
+[main] struct catalog: registered sctp_authkeyid (2 fields, 8 bytes)
+[main] struct catalog: registered sctp_default_prinfo (3 fields, 12 bytes)
+[main] struct catalog: registered sctp_add_streams (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_stream_value (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_event (3 fields, 8 bytes)
+[main] struct catalog: registered sctp_paddrthlds (4 fields, 144 bytes)
+[main] struct catalog: registered sctp_paddrthlds_v2 (5 fields, 144 bytes)
+[main] struct catalog: registered sctp_udpencaps (3 fields, 144 bytes)
+[main] struct catalog: registered sctp_paddrparams (9 fields, 156 bytes)
+[main] struct catalog: registered sctp_probeinterval (3 fields, 144 bytes)
+[main] struct catalog: registered sctp_prim (2 fields, 132 bytes)
+[main] struct catalog: registered file_handle (2 fields, 8 bytes)
+[main] struct catalog: registered group_source_req_ip (3 fields, 264 bytes)
+[main] struct catalog: registered group_source_req_ipv6 (3 fields, 264 bytes)
+[main] struct catalog: registered ip_mreq_source (3 fields, 12 bytes)
+[main] struct catalog: registered sockaddr_in_mcast (2 fields, 16 bytes)
+[main] struct catalog: registered sockaddr_in6_mcast (2 fields, 28 bytes)
+[main] KCOV: blob-corpus allocated (256 KB, 64 slots, 4096 B/slot)
+[main] mainpid=19
+[main] seed=0x163aeb1f
+Marking all syscalls as enabled.
+[main] Disabling syscalls marked as disabled by command line options
+[main] Marked 64-bit syscall pivot_root (155) as deactivated.
+[main] Marked 64-bit syscall chroot (161) as deactivated.
+[main] Marked 64-bit syscall umount (166) as deactivated.
+[main] Marked 64-bit syscall swapon (167) as deactivated.
+[main] Marked 64-bit syscall swapoff (168) as deactivated.
+[main] Marked 64-bit syscall reboot (169) as deactivated.
+[main] Marked 64-bit syscall init_module (175) as deactivated.
+[main] Marked 64-bit syscall delete_module (176) as deactivated.
+[main] Marked 64-bit syscall kexec_load (246) as deactivated.
+[main] Marked 64-bit syscall finit_module (313) as deactivated.
+[main] Marked 64-bit syscall kexec_file_load (320) as deactivated.
+[main] Marked 64-bit syscall fchroot (472) as deactivated.
+[main] Marked 32-bit syscall oldumount (22) as deactivated.
+[main] Marked 32-bit syscall umount (52) as deactivated.
+[main] Marked 32-bit syscall chroot (61) as deactivated.
+[main] Marked 32-bit syscall swapon (87) as deactivated.
+[main] Marked 32-bit syscall reboot (88) as deactivated.
+[main] Marked 32-bit syscall swapoff (115) as deactivated.
+[main] Marked 32-bit syscall init_module (128) as deactivated.
+[main] Marked 32-bit syscall delete_module (129) as deactivated.
+[main] Marked 32-bit syscall pivot_root (217) as deactivated.
+[main] Marked 32-bit syscall kexec_load (283) as deactivated.
+[main] Marked 32-bit syscall finit_module (350) as deactivated.
+[main] Marked 32-bit syscall fchroot (472) as deactivated.
+[main] 32-bit syscalls: 395 enabled, 78 disabled.  64-bit syscalls: 331 enabled, 142 disabled.
+DANGER: RUNNING AS ROOT.
+Unless you are running in a virtual machine, this could cause serious problems such as overwriting CMOS
+or similar which could potentially make this machine unbootable without a firmware reset.
+[main] THIS CLOWN GOES TO 11.
+[main] Using pid_max = 4194304
+[main] Created 2MB MAP_HUGETLB shared mapping
+[main] Created 2MB MAP_HUGETLB private mapping
+[main] Created 2MB MAP_HUGETLB read-only mapping
+[main] Warning: failed to fully parse /proc/misc
+[main] Reserved 32 shared futex words.
+[main] Reserved/initialized 20 futexes.
+[syscall] unimplemented syscall 29 (pid 19)
+[syscall] unimplemented syscall 321 (pid 19)
+Error during initialization of bpf-prog
+Error during initialization of cgroup
+[main] Added 9 filenames from /dev
+[main] Added 51 filenames from /proc
+[main] Something went wrong during nftw(/sys). (-1:No such file or directory)
+Error during initialization of dmabuf: reason=config-absent errno=2 (No such file or directory) detail=/dev/dma_heap/system
+[syscall] unimplemented syscall 430 (pid 19)
+[syscall] unimplemented syscall 425 (pid 19)
+Error during initialization of io_uring
+[syscall] unimplemented syscall 434 (pid 19)
+Error during initialization of pidfd
+[syscall] unimplemented syscall 317 (pid 19)
+open_seccomp_notif: seccomp(SET_MODE_FILTER, NEW_LISTENER) failed: Function not implemented
+open_seccomp_notif: seccomp(SET_MODE_FILTER, NEW_LISTENER) failed: Function not implemented
+Error during initialization of seccomp-notif: reason=config-absent errno=38 (Function not implemented) detail=seccomp(SET_MODE_FILTER, NEW_LISTENER)
+Error during initialization of sys
+[proc] pid 12 exited, wstatus 0x0
+[proc] pid 23 exited, wstatus 0x0
+[proc] pid 25 exited, wstatus 0x0
+[proc] pid 26 exited, wstatus 0x0
+[proc] pid 24 exited, wstatus 0x0
+@@ hb 11.93 procs 16
+[splash] nothing took the screen in 20 s: showing the console
+[proc] pid 27 exited, wstatus 0x0
+[proc] pid 28 exited, wstatus 0x0
+[proc] pid 30 exited, wstatus 0x0
+[proc] pid 31 exited, wstatus 0x0
+[proc] pid 29 exited, wstatus 0x0
+@@ hb 21.97 procs 16
+[proc] pid 32 exited, wstatus 0x0
+[proc] pid 33 exited, wstatus 0x0
+[proc] pid 35 exited, wstatus 0x0
+[proc] pid 36 exited, wstatus 0x0
+[proc] pid 34 exited, wstatus 0x0
+@@ hb 32.03 procs 16
+[proc] pid 37 exited, wstatus 0x0
+[proc] pid 38 exited, wstatus 0x0
+[proc] pid 40 exited, wstatus 0x0
+[proc] pid 41 exited, wstatus 0x0
+[proc] pid 39 exited, wstatus 0x0
+@@ hb 42.07 procs 16
+[proc] pid 42 exited, wstatus 0x0
+[proc] pid 43 exited, wstatus 0x0
+[proc] pid 45 exited, wstatus 0x0
+[proc] pid 46 exited, wstatus 0x0
+[proc] pid 44 exited, wstatus 0x0
+@@ hb 52.11 procs 16
+[proc] pid 47 exited, wstatus 0x0
+[proc] pid 48 exited, wstatus 0x0
+[proc] pid 50 exited, wstatus 0x0
+[proc] pid 51 exited, wstatus 0x0
+[proc] pid 49 exited, wstatus 0x0
+@@ hb 62.16 procs 15
+[proc] pid 52 exited, wstatus 0x0
+[proc] pid 53 exited, wstatus 0x0
+[proc] pid 55 exited, wstatus 0x0
+[proc] pid 56 exited, wstatus 0x0
+[proc] pid 54 exited, wstatus 0x0
+@@ hb 72.20 procs 16
+[proc] pid 57 exited, wstatus 0x0
+[proc] pid 58 exited, wstatus 0x0
+[proc] pid 60 exited, wstatus 0x0
+[proc] pid 61 exited, wstatus 0x0
+[proc] pid 59 exited, wstatus 0x0
+@@ hb 82.24 procs 16
+[proc] pid 62 exited, wstatus 0x0
+[proc] pid 63 exited, wstatus 0x0
+[proc] pid 65 exited, wstatus 0x0
+[proc] pid 66 exited, wstatus 0x0
+[proc] pid 64 exited, wstatus 0x0
+@@ hb 92.28 procs 16
+[proc] pid 67 exited, wstatus 0x0
+[proc] pid 68 exited, wstatus 0x0
+[proc] pid 70 exited, wstatus 0x0
+[proc] pid 71 exited, wstatus 0x0
+[proc] pid 69 exited, wstatus 0x0
+@@ hb 102.32 procs 16
+[proc] pid 72 exited, wstatus 0x0
+[proc] pid 73 exited, wstatus 0x0
+[proc] pid 75 exited, wstatus 0x0
+[proc] pid 76 exited, wstatus 0x0
+[proc] pid 74 exited, wstatus 0x0
+@@ hb 112.36 procs 16
+[proc] pid 77 exited, wstatus 0x0
+[proc] pid 78 exited, wstatus 0x0
+[proc] pid 80 exited, wstatus 0x0
+[proc] pid 81 exited, wstatus 0x0
+[proc] pid 79 exited, wstatus 0x0
+@@ hb 122.40 procs 16
+[proc] pid 82 exited, wstatus 0x0
+[proc] pid 83 exited, wstatus 0x0
+[proc] pid 85 exited, wstatus 0x0
+[proc] pid 86 exited, wstatus 0x0
+[proc] pid 84 exited, wstatus 0x0
+@@ hb 132.45 procs 16
+[proc] pid 87 exited, wstatus 0x0
+[proc] pid 88 exited, wstatus 0x0
+[proc] pid 90 exited, wstatus 0x0
+[proc] pid 91 exited, wstatus 0x0
+[proc] pid 89 exited, wstatus 0x0
+@@ hb 142.49 procs 16
+[proc] pid 92 exited, wstatus 0x0
+[proc] pid 93 exited, wstatus 0x0
+[proc] pid 95 exited, wstatus 0x0
+[proc] pid 96 exited, wstatus 0x0
+[proc] pid 94 exited, wstatus 0x0
+@@ hb 152.52 procs 16
+[proc] pid 97 exited, wstatus 0x0
+[proc] pid 98 exited, wstatus 0x0
+[proc] pid 100 exited, wstatus 0x0
+[proc] pid 101 exited, wstatus 0x0
+[proc] pid 99 exited, wstatus 0x0
+@@ hb 162.56 procs 16
+[proc] pid 102 exited, wstatus 0x0
+[proc] pid 103 exited, wstatus 0x0
+[proc] pid 105 exited, wstatus 0x0
+[proc] pid 106 exited, wstatus 0x0
+[proc] pid 104 exited, wstatus 0x0
+@@ hb 172.60 procs 16
+[proc] pid 107 exited, wstatus 0x0
+[proc] pid 108 exited, wstatus 0x0
+[proc] pid 110 exited, wstatus 0x0
+[proc] pid 111 exited, wstatus 0x0
+[proc] pid 109 exited, wstatus 0x0
+@@ hb 182.64 procs 16
+[proc] pid 112 exited, wstatus 0x0
+[proc] pid 113 exited, wstatus 0x0
+[proc] pid 115 exited, wstatus 0x0
+[proc] pid 116 exited, wstatus 0x0
+[proc] pid 114 exited, wstatus 0x0
+@@ hb 192.68 procs 16
+[proc] pid 117 exited, wstatus 0x0
+[proc] pid 118 exited, wstatus 0x0
+[proc] pid 120 exited, wstatus 0x0
+[proc] pid 121 exited, wstatus 0x0
+[proc] pid 119 exited, wstatus 0x0
+@@ hb 202.72 procs 16
+[proc] pid 122 exited, wstatus 0x0
+[proc] pid 123 exited, wstatus 0x0
+[proc] pid 125 exited, wstatus 0x0
+[proc] pid 126 exited, wstatus 0x0
+[proc] pid 124 exited, wstatus 0x0
+@@ hb 212.76 procs 16
+[proc] pid 127 exited, wstatus 0x0
+[proc] pid 128 exited, wstatus 0x0
+[proc] pid 130 exited, wstatus 0x0
+[proc] pid 131 exited, wstatus 0x0
+[proc] pid 129 exited, wstatus 0x0
+@@ hb 222.80 procs 16
+[proc] pid 132 exited, wstatus 0x0
+[proc] pid 133 exited, wstatus 0x0
+[proc] pid 135 exited, wstatus 0x0
+[proc] pid 136 exited, wstatus 0x0
+[proc] pid 134 exited, wstatus 0x0
+@@ hb 232.84 procs 16
+[proc] pid 137 exited, wstatus 0x0
+[proc] pid 138 exited, wstatus 0x0
+[proc] pid 140 exited, wstatus 0x0
+[proc] pid 141 exited, wstatus 0x0
+[proc] pid 139 exited, wstatus 0x0
+@@ hb 242.88 procs 16
+[proc] pid 142 exited, wstatus 0x0
+[proc] pid 143 exited, wstatus 0x0
+[proc] pid 145 exited, wstatus 0x0
+[proc] pid 146 exited, wstatus 0x0
+[proc] pid 144 exited, wstatus 0x0
+@@ hb 252.92 procs 16
+[proc] pid 147 exited, wstatus 0x0
+[proc] pid 148 exited, wstatus 0x0
+[proc] pid 150 exited, wstatus 0x0
+[proc] pid 151 exited, wstatus 0x0
+[proc] pid 149 exited, wstatus 0x0
+@@ hb 262.96 procs 16
+[proc] pid 152 exited, wstatus 0x0
+[proc] pid 153 exited, wstatus 0x0
+[proc] pid 155 exited, wstatus 0x0
+[proc] pid 156 exited, wstatus 0x0
+[proc] pid 154 exited, wstatus 0x0
+@@ hb 272.99 procs 16
+[proc] pid 157 exited, wstatus 0x0
+[proc] pid 158 exited, wstatus 0x0
+[proc] pid 160 exited, wstatus 0x0
+[proc] pid 161 exited, wstatus 0x0
+[proc] pid 159 exited, wstatus 0x0
+@@ hb 283.03 procs 16
+[proc] pid 162 exited, wstatus 0x0
+[proc] pid 163 exited, wstatus 0x0
+[proc] pid 165 exited, wstatus 0x0
+[proc] pid 166 exited, wstatus 0x0
+[proc] pid 164 exited, wstatus 0x0
+@@ hb 293.06 procs 16
+[proc] pid 21 exited, wstatus 0x0
+@@ runtime-up
+[proc] pid 167 exited, wstatus 0x0
+[proc] pid 169 exited, wstatus 0x0
+[proc] pid 171 exited, wstatus 0x0
+[proc] pid 172 exited, wstatus 0x0
+[proc] pid 170 exited, wstatus 0x0
+@@ hb 303.09 procs 16
+[proc] pid 173 exited, wstatus 0x0
+[proc] pid 174 exited, wstatus 0x0
+[proc] pid 176 exited, wstatus 0x0
+[proc] pid 177 exited, wstatus 0x0
+[proc] pid 175 exited, wstatus 0x0
+@@ hb 313.14 procs 16
+[proc] pid 168 exited, wstatus 0x0
+[proc] pid 20 exited, wstatus 0x0
+[proc] pid 178 exited, wstatus 0x0
+[proc] pid 179 exited, wstatus 0x0
+[proc] pid 181 exited, wstatus 0x0
+[proc] pid 182 exited, wstatus 0x0
+[proc] pid 180 exited, wstatus 0x0
+@@ hb 323.22 procs 14
+[proc] pid 183 exited, wstatus 0x0
+[proc] pid 184 exited, wstatus 0x0
+[proc] pid 186 exited, wstatus 0x0
+[proc] pid 187 exited, wstatus 0x0
+[proc] pid 185 exited, wstatus 0x0
+@@ hb 333.25 procs 14
+[proc] pid 188 exited, wstatus 0x0
+[proc] pid 189 exited, wstatus 0x0
+[proc] pid 191 exited, wstatus 0x0
+[proc] pid 192 exited, wstatus 0x0
+[proc] pid 190 exited, wstatus 0x0
+@@ hb 343.29 procs 14
+[proc] pid 193 exited, wstatus 0x0
+[proc] pid 194 exited, wstatus 0x0
+[proc] pid 196 exited, wstatus 0x0
+[proc] pid 197 exited, wstatus 0x0
+[proc] pid 195 exited, wstatus 0x0
+@@ hb 353.32 procs 14
+[proc] pid 198 exited, wstatus 0x0
+[proc] pid 199 exited, wstatus 0x0
+[proc] pid 201 exited, wstatus 0x0
+[proc] pid 202 exited, wstatus 0x0
+[proc] pid 200 exited, wstatus 0x0
+@@ hb 363.36 procs 13
+[proc] pid 203 exited, wstatus 0x0
+[proc] pid 204 exited, wstatus 0x0
+[proc] pid 206 exited, wstatus 0x0
+[proc] pid 207 exited, wstatus 0x0
+[proc] pid 205 exited, wstatus 0x0
+@@ hb 373.39 procs 14
+[proc] pid 208 exited, wstatus 0x0
+[proc] pid 209 exited, wstatus 0x0
+[proc] pid 211 exited, wstatus 0x0
+[proc] pid 212 exited, wstatus 0x0
+[proc] pid 210 exited, wstatus 0x0
+@@ hb 383.43 procs 14
+[proc] pid 213 exited, wstatus 0x0
+[proc] pid 214 exited, wstatus 0x0
+[proc] pid 216 exited, wstatus 0x0
+[proc] pid 217 exited, wstatus 0x0
+[proc] pid 215 exited, wstatus 0x0
+@@ hb 393.47 procs 14
+[proc] pid 218 exited, wstatus 0x0
+[proc] pid 219 exited, wstatus 0x0
+[proc] pid 221 exited, wstatus 0x0
+[proc] pid 222 exited, wstatus 0x0
+[proc] pid 220 exited, wstatus 0x0
+@@ hb 403.50 procs 14
+[proc] pid 223 exited, wstatus 0x0
+[proc] pid 224 exited, wstatus 0x0
+[proc] pid 226 exited, wstatus 0x0
+[proc] pid 227 exited, wstatus 0x0
+[proc] pid 225 exited, wstatus 0x0
+@@ hb 413.52 procs 14
+[proc] pid 228 exited, wstatus 0x0
+[proc] pid 229 exited, wstatus 0x0
+[proc] pid 231 exited, wstatus 0x0
+[proc] pid 232 exited, wstatus 0x0
+[proc] pid 230 exited, wstatus 0x0
+@@ hb 423.56 procs 14
+[proc] pid 233 exited, wstatus 0x0
+[proc] pid 234 exited, wstatus 0x0
+[proc] pid 236 exited, wstatus 0x0
+[proc] pid 237 exited, wstatus 0x0
+[proc] pid 235 exited, wstatus 0x0
+@@ hb 433.58 procs 14
+[proc] pid 238 exited, wstatus 0x0
+[proc] pid 239 exited, wstatus 0x0
+[proc] pid 241 exited, wstatus 0x0
+[proc] pid 242 exited, wstatus 0x0
+[proc] pid 240 exited, wstatus 0x0
+@@ hb 443.62 procs 14
+[proc] pid 243 exited, wstatus 0x0
+[proc] pid 244 exited, wstatus 0x0
+[proc] pid 246 exited, wstatus 0x0
+[proc] pid 247 exited, wstatus 0x0
+[proc] pid 245 exited, wstatus 0x0
+@@ hb 453.65 procs 14
+[proc] pid 248 exited, wstatus 0x0
+[proc] pid 249 exited, wstatus 0x0
+[proc] pid 251 exited, wstatus 0x0
+[proc] pid 252 exited, wstatus 0x0
+[proc] pid 250 exited, wstatus 0x0
+@@ hb 463.68 procs 14
+[proc] pid 253 exited, wstatus 0x0
+[proc] pid 254 exited, wstatus 0x0
+[proc] pid 256 exited, wstatus 0x0
+[proc] pid 257 exited, wstatus 0x0
+[proc] pid 255 exited, wstatus 0x0
+@@ hb 473.70 procs 14
+[proc] pid 258 exited, wstatus 0x0
+[proc] pid 259 exited, wstatus 0x0
+[proc] pid 261 exited, wstatus 0x0
+[proc] pid 262 exited, wstatus 0x0
+[proc] pid 260 exited, wstatus 0x0
+@@ hb 483.73 procs 14
+[nmi] cpu 2: NMI
+[nmi] cpu 0: NMI
+[nmi] cpu 3: NMI
+[nmi] cpu 1: NMI
+[tasks] pid   0 kernel         D cpu 1 on_cpu 0 on_rq 0 wchan src/process.rs:1089
+[tasks] pid   1 ksoftirqd/0    D cpu 0 on_cpu 0 on_rq 0 wchan src/tasklet.rs:87
+[tasks] pid   2 ksoftirqd/1    D cpu 1 on_cpu 0 on_rq 0 wchan src/tasklet.rs:87
+[tasks] pid   3 ksoftirqd/2    D cpu 2 on_cpu 0 on_rq 0 wchan src/tasklet.rs:87
+[tasks] pid   4 ksoftirqd/3    D cpu 3 on_cpu 0 on_rq 0 wchan src/tasklet.rs:87
+[tasks] pid   5 kworker/0      D cpu 3 on_cpu 0 on_rq 0 wchan src/workqueue.rs:186
+[tasks] pid   6 kworker/1      D cpu 1 on_cpu 0 on_rq 0 wchan src/workqueue.rs:186
+[tasks] pid   7 flush          D cpu 1 on_cpu 0 on_rq 0 wchan src/vfs/pagecache.rs:694
+[tasks] pid   8 bash           S cpu 1 on_cpu 0 on_rq 0 wchan src/process.rs:1140
+[tasks]     fd 0 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks]     fd 1 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks]     fd 2 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks]     fd 255 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks] pid  11 bash           S cpu 1 on_cpu 0 on_rq 0 wchan src/process.rs:1140
+[tasks]     fd 0 inode 0xffff90000007d910 lock: locked false owner -1 waiters Some(0)
+[tasks]     fd 1 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks]     fd 2 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks]     fd 255 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks] pid  19 trinity        R cpu 0 on_cpu 1 on_rq 0 wchan src/drivers/block/ahci.rs:383
+[tasks] pid  22 trinity        R cpu 2 on_cpu 1 on_rq 0 wchan src/ext2/mod.rs:784
+[tasks] pid 263 sleep          S cpu 3 on_cpu 0 on_rq 0 wchan src/process.rs:836
+[tasks]     fd 0 inode 0xffff90000007d910 lock: locked false owner -1 waiters Some(0)
+[tasks]     fd 1 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks]     fd 2 inode 0xffff90000007e910 lock: locked false owner -1 waiters Some(0)
+[tasks] pid 18446744073709551551 idle/0         R cpu 0 on_cpu 0 on_rq 0 wchan 
+[tasks] pid 18446744073709551552 idle/1         R cpu 1 on_cpu 1 on_rq 0 wchan 
+[tasks] pid 18446744073709551553 idle/2         R cpu 2 on_cpu 0 on_rq 0 wchan 
+[tasks] pid 18446744073709551554 idle/3         R cpu 3 on_cpu 1 on_rq 0 wchan 
+[tasks] run queue []
+[proc] pid 263 exited, wstatus 0x0
+[proc] pid 264 exited, wstatus 0x0
+[proc] pid 266 exited, wstatus 0x0
+[proc] pid 267 exited, wstatus 0x0
+[proc] pid 265 exited, wstatus 0x0
+@@ hb 493.75 procs 14
+== stack scans (tools/stackscan.py)
+== stack scan 1
+cpu 0: rip 0xffffffff804d33ed rsp 0xffff9000001bbbf0
+  rust_os::timer::program_next::{closure#0} src/lapic.rs:242
+  <rust_os::timer::Timer>::mod_timer /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/instructions/interrupts.rs:75
+  rust_os::vfs::timerfd::fire src/vfs/timerfd.rs:69
+  rust_os::timer::run_timers /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2470
+  rust_os::softirq::run_pending src/softirq.rs:70
+  rust_os::interrupts::dispatch src/interrupts.rs:311
+  rust_os::interrupts::stub::<240> src/interrupts.rs:206
+cpu 1: rip 0xffffffff8045cf01 rsp 0xffff9000000ba400
+  rust_os::process::idle_loop /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4327
+  rust_os::smp::ap_entry src/smp.rs:372
+cpu 2: rip 0xffffffff8055b468 rsp 0xffff900000204470
+  rust_os::process::with_current::<core::result::Result<alloc::rcs::arc::Arc<rust_os::vfs::file::File>, i64>, ru /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/registers/rflags.rs:8
+  rust_os::vfs::syscalls::sys_poll /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:443
+  rust_os::vfs::syscalls::sys_read src/vfs/syscalls.rs:37
+  rust_os::vfs::syscalls::dispatch src/vfs/syscalls.rs:126
+  <rust_os::allocator::Locked<rust_os::allocator::FixedSizeBlockAllocator> as core::alloc::global::GlobalAlloc>: src/sync/spinlock.rs:126
+  <alloc::raw_vec::RawVecInner>::deallocate /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/instructions/interrupts.rs:75
+  rust_os::syscall::dispatch src/syscall.rs:495
+  core::ptr::drop_glue::<alloc::vec::into_iter::IntoIter<alloc::rcs::arc::Arc<rust_os::sync::waitqueue::WaitQueu /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:443
+  rust_os::process::with_sched::<rust_os::signal::Next, rust_os::signal::next_signal::{closure#0}> src/process.rs:412
+  rust_os::syscall::syscall_entry 64fbmzxqymqm6c8gooabs8wky:?
+  rust_os::vfs::syscalls::write_from_user::<rust_os::vfs::syscalls::sys_write::{closure#0}> /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:443
+cpu 3: rip 0xffffffff8045cf01 rsp 0xffff9000000e8fd0
+  rust_os::process::idle_loop /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4327
+  rust_os::smp::ap_entry src/smp.rs:372
+  rust_os::gdt::build src/gdt.rs:85
+== stack scan 2
+cpu 0: rip 0xffffffff804900e7 rsp 0xffff9000001bbbe0
+  rust_os::lapic::arm_oneshot_ns src/lapic.rs:282
+  rust_os::timer::program_next::{closure#0} src/timer.rs:298
+  <rust_os::timer::Timer>::mod_timer /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/instructions/interrupts.rs:75
+  rust_os::vfs::timerfd::fire src/vfs/timerfd.rs:69
+  rust_os::timer::run_timers /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/boxed.rs:2470
+  rust_os::softirq::run_pending src/softirq.rs:70
+  rust_os::interrupts::dispatch src/interrupts.rs:311
+  rust_os::interrupts::stub::<240> src/interrupts.rs:206
+cpu 1: rip 0xffffffff8045cf01 rsp 0xffff9000000ba400
+  rust_os::process::idle_loop /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4327
+  rust_os::smp::ap_entry src/smp.rs:372
+cpu 2: rip 0xffffffff8046c401 rsp 0xffff900000204050
+  <rust_os::sync::spinlock::Raw>::acquire src/sync/spinlock.rs:41
+  core::ptr::drop_glue::<alloc::vec::into_iter::IntoIter<alloc::rcs::arc::Arc<rust_os::sync::waitqueue::WaitQueu /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:443
+  rust_os::process::with_sched::<rust_os::signal::Next, rust_os::signal::next_signal::{closure#0}> src/sync/spinlock.rs:126
+  rust_os::process::with_current::<(), rust_os::signal::restore_temporary_mask::{closure#0}> src/process.rs:412
+  rust_os::signal::deliver src/signal.rs:179
+  rust_os::memory::with::<bool, rust_os::syscall::check_user::{closure#0}>::{closure#0} src/mm/pt.rs:161
+  rust_os::syscall::copy_to_user src/uaccess.rs:117
+  <&mut rust_os::vfs::syscalls::poll_wait<rust_os::vfs::syscalls::sys_poll::{closure#1}>::{closure#2} as core::o src/syscall.rs:777
+  rust_os::sync::waitqueue::wait_on::<&mut rust_os::vfs::syscalls::poll_wait<rust_os::vfs::syscalls::sys_poll::{ src/sync/waitqueue.rs:180
+  <linked_list_allocator::Heap>::deallocate /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/linked_list_allocator-0.10.6/src/lib.rs:204
+  <rust_os::allocator::Locked<rust_os::allocator::FixedSizeBlockAllocator> as core::alloc::global::GlobalAlloc>: src/allocator.rs:190
+  <alloc::raw_vec::RawVecInner>::deallocate /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/instructions/interrupts.rs:75
+  rust_os::vfs::syscalls::read_to_user::<rust_os::vfs::syscalls::sys_read::{closure#0}> /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:443
+  rust_os::vfs::syscalls::sys_read src/vfs/syscalls.rs:285
+  rust_os::vfs::syscalls::dispatch src/vfs/syscalls.rs:126
+  <rust_os::allocator::Locked<rust_os::allocator::FixedSizeBlockAllocator> as core::alloc::global::GlobalAlloc>: src/sync/spinlock.rs:126
+  without_interrupts<rust_os::allocator::{impl#2}::dealloc::{closure_env#0}, ()> /home/joel/.cargo/registry/src/index.crates.io-1949cf8c6b5b557f/x86_64-0.15.5/src/instructions/interrupts.rs:75
+  rust_os::syscall::dispatch src/syscall.rs:711
+  drop<alloc::rcs::arc::Arc<rust_os::sync::waitqueue::WaitQueue, alloc::alloc::Global>, alloc::alloc::Global> /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:443
+  rust_os::process::with_sched::<rust_os::signal::Next, rust_os::signal::next_signal::{closure#0}> src/process.rs:412
+  rust_os::syscall::syscall_entry 64fbmzxqymqm6c8gooabs8wky:?
+  rust_os::vfs::syscalls::write_from_user::<rust_os::vfs::syscalls::sys_write::{closure#0}> /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc/src/raw_vec/mod.rs:443
+cpu 3: rip 0xffffffff8045cf01 rsp 0xffff9000000e8fd0
+  rust_os::process::idle_loop /home/joel/.rustup/toolchains/nightly-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/sync/atomic.rs:4327
+  rust_os::smp::ap_entry src/smp.rs:372
+  rust_os::gdt::build src/gdt.rs:85
