@@ -1,0 +1,350 @@
+diff --git a/pkg/cover/backend/backend.go b/pkg/cover/backend/backend.go
+index cdf7499..b6bd9ea 100644
+--- a/pkg/cover/backend/backend.go
++++ b/pkg/cover/backend/backend.go
+@@ -93,7 +93,8 @@ func Make(cfg *mgrconfig.Config, modules []*vminfo.KernelModule) (*Impl, error)
+ }
+ 
+ func GetPCBase(cfg *mgrconfig.Config) (uint64, error) {
+-	if cfg.Target.OS == targets.Linux && cfg.Type != targets.GVisor && cfg.Type != targets.Starnix {
++	if cfg.Target.OS == targets.Linux && cfg.Type != targets.GVisor && cfg.Type != targets.Starnix &&
++		cfg.Type != targets.Kellos {
+ 		return getLinuxPCBase(cfg)
+ 	}
+ 	return 0, nil
+diff --git a/pkg/report/kellos.go b/pkg/report/kellos.go
+new file mode 100644
+index 0000000..b1c8b0c
+--- /dev/null
++++ b/pkg/report/kellos.go
+@@ -0,0 +1,185 @@
++// Copyright 2026 syzkaller project authors. All rights reserved.
++// Use of this source code is governed by Apache 2 LICENSE that can be found in the LICENSE file.
++
++package report
++
++import (
++	"bytes"
++	"fmt"
++	"path/filepath"
++	"regexp"
++	"strconv"
++	"strings"
++
++	"github.com/google/syzkaller/pkg/symbolizer"
++	"github.com/ianlancetaylor/demangle"
++)
++
++type kellos struct {
++	*config
++	obj string
++}
++
++func ctorKellos(cfg *config) (reporterImpl, []string, error) {
++	ctx := &kellos{config: cfg}
++	if cfg.kernelDirs.Obj != "" {
++		ctx.obj = filepath.Join(cfg.kernelDirs.Obj, cfg.target.KernelObject)
++	}
++	return ctx, nil, nil
++}
++
++func (ctx *kellos) ContainsCrash(output []byte) bool {
++	return containsCrash(output, kellosOopses, ctx.ignores)
++}
++
++var (
++	kellosPanic = []byte("KERNEL PANIC:")
++	// Rust prints the location on the first line, and the message on the following ones.
++	kellosPanicAt = regexp.MustCompile(`KERNEL PANIC: panicked at (\S+?):([0-9]+):[0-9]+:\r?\n([^\r\n]*)`)
++	// The stack frame of a CPU exception, as pretty-printed by Rust.
++	kellosFrameIP = regexp.MustCompile(`instruction_pointer: VirtAddr\(\s*(0x[0-9a-f]+)`)
++	kellosBT      = regexp.MustCompile(`\[bt\] (0x[0-9a-f]+)`)
++	kellosClosure = regexp.MustCompile(`(::<>)?::\{closure#[0-9]+\}.*`)
++	// Anything that differs between two hits of the same bug.
++	kellosNumber = regexp.MustCompile(`0x[0-9a-fA-F]+|-?\b[0-9]+\b`)
++)
++
++func (ctx *kellos) Parse(output []byte) *Report {
++	rep := simpleLineParser(output, kellosOopses, nil, ctx.ignores)
++	if rep == nil || !bytes.Contains(output[rep.StartPos:rep.EndPos], kellosPanic) {
++		return rep
++	}
++	symb := symbolizer.Make(ctx.config.target)
++	defer symb.Close()
++	if m := kellosPanicAt.FindSubmatch(rep.Report); m != nil {
++		file, msg := ctx.trimFile(string(m[1])), string(m[3])
++		msg = kellosNumber.ReplaceAllString(strings.TrimSpace(msg), "N")
++		// Line numbers are stripped from titles, so without the function all the overflows
++		// of a file (or of a library function, such as Iterator::sum) would be one bug.
++		rep.Title = fmt.Sprintf("panic at %v: %v", file, msg)
++		if where := ctx.guilty(symb, rep.Report, file); where != "" {
++			rep.Title = fmt.Sprintf("panic in %v: %v", where, msg)
++		}
++		// Exceptions all panic in their handler: what matters is who took them.
++		if strings.Contains(msg, "EXCEPTION:") {
++			ip := kellosFrameIP.FindSubmatch(rep.Report)
++			kind := strings.TrimSpace(msg[strings.Index(msg, "EXCEPTION:")+len("EXCEPTION:"):])
++			where := "unknown code"
++			if ip != nil {
++				if frames := ctx.frames(symb, string(ip[1]), false); len(frames) != 0 {
++					where = kellosFuncTitle(frames[0].Func)
++				}
++			}
++			rep.Title = fmt.Sprintf("panic: %v in %v", kind, where)
++		}
++	} else {
++		rep.Corrupted = true
++		rep.CorruptedReason = "no panic location"
++	}
++	rep.Report = ctx.symbolize(symb, rep.Report)
++	return rep
++}
++
++// Symbolize does nothing: Parse has already done it, titles need function names.
++func (ctx *kellos) Symbolize(rep *Report) error {
++	return nil
++}
++
++func (ctx *kellos) frames(symb symbolizer.Symbolizer, addr string, call bool) []symbolizer.Frame {
++	pc, err := strconv.ParseUint(addr, 0, 64)
++	if err != nil || ctx.obj == "" {
++		return nil
++	}
++	if call {
++		pc--
++	}
++	frames, err := symb.Symbolize(ctx.obj, pc)
++	if err != nil {
++		return nil
++	}
++	return frames
++}
++
++// guilty returns the first kernel function on the stack that isn't part of panicking.
++// If the panic is in the kernel's own code (not a library), it has to be in that file.
++func (ctx *kellos) guilty(symb symbolizer.Symbolizer, report []byte, file string) string {
++	for _, m := range kellosBT.FindAllSubmatch(report, -1) {
++		frames := ctx.frames(symb, string(m[1]), true)
++		for _, frame := range frames {
++			src := ctx.trimFile(frame.File)
++			if !strings.HasPrefix(src, "src/") || strings.HasPrefix(file, "src/") && src != file ||
++				src == "src/serial.rs" || src == "src/main.rs" || src == "src/lib.rs" {
++				continue
++			}
++			// The first frame has the name of the function that the others are inlined in.
++			return fmt.Sprintf("%v (%v)", kellosFuncTitle(frames[0].Func), src)
++		}
++	}
++	return ""
++}
++
++func kellosFuncTitle(name string) string {
++	name = kellosClosure.ReplaceAllString(kellosFuncName(name), "")
++	return strings.TrimSuffix(name, "::<>")
++}
++
++// symbolize appends functions and source lines to the "[bt] 0x..." lines of a panic.
++// The kernel finds these by scanning the stack, so there can be stale ones.
++func (ctx *kellos) symbolize(symb symbolizer.Symbolizer, report []byte) []byte {
++	out := new(bytes.Buffer)
++	for _, line := range lines(report) {
++		out.Write(line)
++		if m := kellosBT.FindSubmatch(line); m != nil {
++			for i, frame := range ctx.frames(symb, string(m[1]), true) {
++				if i != 0 {
++					out.WriteString("\n     [ inline ]          ")
++				}
++				fmt.Fprintf(out, " %v %v:%v", kellosFuncName(frame.Func), ctx.trimFile(frame.File), frame.Line)
++			}
++		}
++		out.WriteByte('\n')
++	}
++	return out.Bytes()
++}
++
++func kellosFuncName(name string) string {
++	name = demangle.Filter(name, demangle.NoParams, demangle.NoTemplateParams)
++	return strings.TrimPrefix(name, "kellos::")
++}
++
++func (ctx *kellos) trimFile(file string) string {
++	for _, dir := range []string{ctx.kernelDirs.Src, ctx.kernelDirs.BuildSrc} {
++		if dir != "" {
++			file = strings.TrimPrefix(file, filepath.Clean(dir)+"/")
++		}
++	}
++	if pos := strings.LastIndex(file, "/rust/library/"); pos != -1 {
++		file = file[pos+len("/rust/library/"):]
++	}
++	return file
++}
++
++var kellosOopses = append([]*oops{
++	{
++		[]byte("KERNEL PANIC:"),
++		[]oopsFormat{
++			{
++				title:        compile("KERNEL PANIC:(.*)"),
++				fmt:          "panic:%[1]v",
++				noStackTrace: true,
++			},
++		},
++		[]*regexp.Regexp{},
++	},
++	{
++		[]byte("] BUG: "),
++		[]oopsFormat{
++			{
++				title:        compile("\\] BUG: (.*)"),
++				fmt:          "BUG: %[1]v",
++				noStackTrace: true,
++			},
++		},
++		[]*regexp.Regexp{},
++	},
++}, commonOopses...)
+diff --git a/pkg/report/report.go b/pkg/report/report.go
+index d94a7cb..5f1dfa3 100644
+--- a/pkg/report/report.go
++++ b/pkg/report/report.go
+@@ -102,7 +102,7 @@ func NewReporter(cfg *mgrconfig.Config) (*Reporter, error) {
+ 		cfg.LocalModules = localModules
+ 	}
+ 	typ := cfg.TargetOS
+-	if cfg.Type == targets.GVisor || cfg.Type == targets.Starnix {
++	if cfg.Type == targets.GVisor || cfg.Type == targets.Starnix || cfg.Type == targets.Kellos {
+ 		typ = cfg.Type
+ 	}
+ 	ctor := ctors[typ]
+@@ -159,6 +159,7 @@ var ctors = map[string]fn{
+ 	targets.Linux:   ctorLinux,
+ 	targets.Starnix: ctorFuchsia,
+ 	targets.GVisor:  ctorGvisor,
++	targets.Kellos:  ctorKellos,
+ 	targets.FreeBSD: ctorFreebsd,
+ 	targets.Darwin:  ctorDarwin,
+ 	targets.NetBSD:  ctorNetbsd,
+diff --git a/pkg/rpcserver/rpcserver.go b/pkg/rpcserver/rpcserver.go
+index 47e8fc0..79cc059 100644
+--- a/pkg/rpcserver/rpcserver.go
++++ b/pkg/rpcserver/rpcserver.go
+@@ -201,7 +201,8 @@ func New(cfg *RemoteConfig) (Server, error) {
+ 		// gVisor coverage is not a trace, so producing edges won't work.
+ 		UseCoverEdges: cfg.Experimental.CoverEdges && cfg.Type != targets.GVisor,
+ 		// gVisor/Starnix are not Linux, so filtering against Linux ranges won't work.
+-		FilterSignal:      cfg.Type != targets.GVisor && cfg.Type != targets.Starnix,
++		FilterSignal: cfg.Type != targets.GVisor && cfg.Type != targets.Starnix &&
++			cfg.Type != targets.Kellos,
+ 		PrintMachineCheck: true,
+ 		DebugTimeouts:     cfg.Debug,
+ 		Procs:             cfg.Procs,
+diff --git a/pkg/vminfo/linux.go b/pkg/vminfo/linux.go
+index a56dbf9..a719e89 100644
+--- a/pkg/vminfo/linux.go
++++ b/pkg/vminfo/linux.go
+@@ -48,7 +48,7 @@ func (linux) machineInfos() []machineInfoFunc {
+ }
+ 
+ func (linux linux) parseModules(files filesystem) ([]*KernelModule, error) {
+-	if linux.vmType == targets.GVisor || linux.vmType == targets.Starnix {
++	if linux.vmType == targets.GVisor || linux.vmType == targets.Starnix || linux.vmType == targets.Kellos {
+ 		return nil, nil
+ 	}
+ 	var modules []*KernelModule
+diff --git a/sys/targets/targets.go b/sys/targets/targets.go
+index 3ce945e..28ed010 100644
+--- a/sys/targets/targets.go
++++ b/sys/targets/targets.go
+@@ -156,6 +156,8 @@ const (
+ 	// These are VM types, but we put them here to prevent string duplication.
+ 	GVisor  = "gvisor"
+ 	Starnix = "starnix"
++	// Kellos is a Rust kernel with the Linux ABI, run in QEMU (docs/kellos/README.md).
++	Kellos = "kellos"
+ 
+ 	AMD64          = "amd64"
+ 	ARM64          = "arm64"
+diff --git a/vm/qemu/qemu.go b/vm/qemu/qemu.go
+index cea16db..fd34da8 100644
+--- a/vm/qemu/qemu.go
++++ b/vm/qemu/qemu.go
+@@ -36,6 +36,17 @@ func init() {
+ 		Ctor:       ctor,
+ 		Overcommit: true,
+ 	})
++	vmimpl.Register(targets.Kellos, vmimpl.Type{
++		Ctor: func(env *vmimpl.Env) (vmimpl.Pool, error) {
++			pool, err := ctor(env)
++			if err != nil {
++				return nil, err
++			}
++			pool.(*Pool).kellos = true
++			return pool, nil
++		},
++		Overcommit: true,
++	})
+ }
+ 
+ type Config struct {
+@@ -89,6 +100,7 @@ type Pool struct {
+ 	target     *targets.Target
+ 	archConfig *archConfig
+ 	version    string
++	kellos     bool
+ }
+ 
+ type instance struct {
+@@ -97,6 +109,7 @@ type instance struct {
+ 	target     *targets.Target
+ 	archConfig *archConfig
+ 	version    string
++	kellos     bool
+ 	args       []string
+ 	image      string
+ 	debug      bool
+@@ -399,6 +412,7 @@ func (pool *Pool) ctor(workdir, sshkey, sshuser string, index int) (*instance, e
+ 		target:     pool.target,
+ 		archConfig: pool.archConfig,
+ 		version:    pool.version,
++		kellos:     pool.kellos,
+ 		image:      pool.env.Image,
+ 		debug:      pool.env.Debug,
+ 		os:         pool.env.OS,
+@@ -796,6 +810,9 @@ func (inst *instance) Info() ([]byte, error) {
+ }
+ 
+ func (inst *instance) Diagnose(rep *report.Report) ([]byte, bool) {
++	if inst.kellos {
++		return inst.diagnoseKellos(rep)
++	}
+ 	if inst.target.OS == targets.Linux {
+ 		if output, wait, handled := vmimpl.DiagnoseLinux(rep, inst.ssh); handled {
+ 			return output, wait
+@@ -820,6 +837,27 @@ func (inst *instance) Diagnose(rep *report.Report) ([]byte, bool) {
+ 	return ret, false
+ }
+ 
++// diagnoseKellos asks a hung kernel where it is: on an NMI every CPU prints its state and
++// the first one lists the tasks with the place each of them sleeps at.
++// A panic has already printed everything there is.
++func (inst *instance) diagnoseKellos(rep *report.Report) ([]byte, bool) {
++	if strings.HasPrefix(rep.Title, "panic") {
++		return nil, false
++	}
++	var ret []byte
++	for cpu := range inst.cfg.CPU {
++		regs, err := inst.hmp("info registers", cpu)
++		if err != nil {
++			regs = fmt.Sprintf("failed reading regs: %v", err)
++		}
++		ret = append(ret, fmt.Sprintf("info registers vcpu %v\n%v\n", cpu, regs)...)
++	}
++	if _, err := inst.hmp("nmi", 0); err != nil {
++		return append(ret, fmt.Sprintf("failed sending NMI: %v\n", err)...), false
++	}
++	return ret, true
++}
++
+ func needsRegisterInfo(rep *report.Report) bool {
+ 	// Do not collect register dump for the listed below report types.
+ 	// By default collect as crash (for unknown types too).

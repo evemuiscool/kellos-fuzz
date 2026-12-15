@@ -8,3 +8,5 @@ __pycache__
 # trinity work dir: images, kernel snapshots, per-run logs
 trinity/*
 !trinity/hook.sh
+# syzkaller checkout, ssh key, guest disk, corpus and crashes
+syzkaller/work
