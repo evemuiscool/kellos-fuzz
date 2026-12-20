@@ -251,6 +251,22 @@ index a56dbf9..a719e89 100644
  		return nil, nil
  	}
  	var modules []*KernelModule
+diff --git a/pkg/vminfo/linux_syscalls.go b/pkg/vminfo/linux_syscalls.go
+index 2e57352..5d09382 100644
+--- a/pkg/vminfo/linux_syscalls.go
++++ b/pkg/vminfo/linux_syscalls.go
+@@ -382,6 +382,11 @@ func linuxRequireKernel(ctx *checkContext, major, minor int) string {
+ 	if err != nil {
+ 		return err.Error()
+ 	}
++	// Kellos numbers its own releases ("kellos version 0.2.0"): it either has the Linux
++	// interface asked for or the feature's own check finds it missing.
++	if strings.HasPrefix(string(data), "kellos version ") {
++		return ""
++	}
+ 	if ok, bad := matchKernelVersion(string(data), major, minor); bad {
+ 		return fmt.Sprintf("failed to parse kernel version: %s", data)
+ 	} else if !ok {
 diff --git a/sys/targets/targets.go b/sys/targets/targets.go
 index 3ce945e..28ed010 100644
 --- a/sys/targets/targets.go
