@@ -1,3 +1,95 @@
+diff --git a/executor/common_linux.h b/executor/common_linux.h
+index 3ae4dec..aac9ba3 100644
+--- a/executor/common_linux.h
++++ b/executor/common_linux.h
+@@ -4695,6 +4695,77 @@ static void drop_caps(void)
+ }
+ #endif
+ 
++#if SYZ_EXECUTOR
++#include <dirent.h>
++#include <signal.h>
++#include <stdio.h>
++#include <stdlib.h>
++
++static int proc_ppid(int pid)
++{
++	char path[64], buf[512];
++	snprintf(path, sizeof(path), "/proc/%d/stat", pid);
++	int fd = open(path, O_RDONLY);
++	if (fd == -1)
++		return -1;
++	ssize_t n = read(fd, buf, sizeof(buf) - 1);
++	close(fd);
++	if (n <= 0)
++		return -1;
++	buf[n] = 0;
++	// The name is in parentheses and can contain anything.
++	char* p = strrchr(buf, ')');
++	char state;
++	int ppid;
++	if (!p || sscanf(p + 1, " %c %d", &state, &ppid) != 2)
++		return -1;
++	return ppid;
++}
++
++// Kellos has no PID namespaces, so nothing kills what test processes left behind when their
++// sandbox goes away: a stopped child keeps its copy of our fds, and with them the tun
++// device, so that no new sandbox can start. Kill the orphans started after the runner
++// (our parent): they were reparented to init, its topmost ancestor.
++// Only on Kellos: elsewhere this could hit processes that aren't ours.
++static void kill_orphans(void)
++{
++	char version[32] = {};
++	int fd = open("/proc/version", O_RDONLY);
++	if (fd == -1)
++		return;
++	ssize_t n = read(fd, version, sizeof(version) - 1);
++	close(fd);
++	if (n <= 0 || strncmp(version, "kellos ", 7))
++		return;
++	const int runner = getppid();
++	int top = runner;
++	for (int p; (p = proc_ppid(top)) > 0;)
++		top = p;
++	if (top == runner)
++		return;
++	for (int round = 0; round < 100; round++) {
++		int found = 0;
++		DIR* dir = opendir("/proc");
++		if (!dir)
++			return;
++		for (struct dirent* ent; (ent = readdir(dir));) {
++			int pid = atoi(ent->d_name);
++			if (pid <= runner || pid == getpid())
++				continue;
++			if (proc_ppid(pid) != top)
++				continue;
++			debug("killing orphan %d\n", pid);
++			kill(pid, SIGKILL);
++			found++;
++		}
++		closedir(dir);
++		if (!found)
++			return;
++		usleep(10 * 1000);
++	}
++}
++#endif
++
+ #if SYZ_EXECUTOR || SYZ_SANDBOX_NONE
+ #include <sched.h>
+ #include <sys/types.h>
+@@ -4709,6 +4780,9 @@ static int do_sandbox_none(void)
+ 	// even though we generally don't do {} around single statements.
+ 	if (unshare(CLONE_NEWPID)) {
+ 		debug("unshare(CLONE_NEWPID): %d\n", errno);
++#if SYZ_EXECUTOR
++		kill_orphans();
++#endif
+ 	}
+ 	int pid = fork();
+ 	if (pid != 0)
 diff --git a/pkg/cover/backend/backend.go b/pkg/cover/backend/backend.go
 index cdf7499..b6bd9ea 100644
 --- a/pkg/cover/backend/backend.go
