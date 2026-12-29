@@ -59,7 +59,7 @@ cat > kellos.cfg <<C
 		"cpu": 2,
 		"mem": 2048,
 		"image_device": "drive index=0,media=disk,format=raw,file=",
-		"qemu_args": "-enable-kvm -cpu host,migratable=off -machine q35 -drive file=$SYZ/disk.img,format=raw,index=1,media=disk"
+		"qemu_args": "-enable-kvm -cpu host,migratable=off -machine q35 -drive file=$SYZ/disk.img,format=raw,index=1,media=disk -no-shutdown"
 	}
 }
 C
